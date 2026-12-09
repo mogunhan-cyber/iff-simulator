@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>IFF Operations, Control Tower &amp; Decision Simulation | Mohan Ekanathan</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f4f7ef;--card:#fff;--ink:#12261a;--mut:#55665b;--g:#00963f;--m:#e6007e;--b:#0077c8;--line:#d9e3d3;--cv:#fbfdf8}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1a12;--card:#17281d;--ink:#eef5ea;--mut:#9fb3a5;--line:#2a4032;--cv:#101f15}}
+:root[data-theme="dark"]{--bg:#0e1a12;--card:#17281d;--ink:#eef5ea;--mut:#9fb3a5;--line:#2a4032;--cv:#101f15}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",system-ui,Arial,sans-serif;line-height:1.4}
+header{background:linear-gradient(120deg,var(--g),#005f2a 60%,var(--b));color:#fff;padding:22px 16px}
+header h1{margin:0 0 4px;font-size:clamp(20px,4vw,30px)}.by{font-weight:600;opacity:.9;margin:0 0 8px;font-size:15px}header p{margin:0;max-width:880px;opacity:.93;font-size:14px}.hd{display:flex;align-items:center;justify-content:space-between;gap:16px}.logo{height:58px;width:auto;flex:none;background:#fff;border-radius:10px;padding:6px 10px}@media(max-width:700px){.hd{flex-wrap:wrap}}
+main{max-width:none;margin:0;padding:8px}.lay{display:grid;grid-template-columns:420px minmax(0,1fr);gap:12px;align-items:start}aside .ctl{grid-template-columns:1fr}@media(max-width:1000px){.lay{display:block}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:12px}
+.wrap{overflow-x:auto}canvas{width:100%;text-rendering:geometricPrecision;min-width:700px;aspect-ratio:960/440;background:var(--cv);border-radius:10px;display:block}
+.ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;align-items:end}
+label{font-size:12px;font-weight:700;color:var(--mut);display:block}input[type=range]{width:100%}input[type=number]{width:100%;padding:8px;border-radius:8px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font-size:16px}table{width:100%;border-collapse:collapse;margin-top:8px}.pt th{font-size:12px;color:var(--mut)}.pt input{padding:5px 8px;font-size:14px}.pt td:first-child{white-space:nowrap}td,th{padding:6px;border-bottom:1px solid var(--line);text-align:left;font-size:13px}
+select{width:100%;padding:8px;border-radius:8px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+button{border:0;border-radius:10px;padding:10px 14px;font-weight:700;cursor:pointer;color:#fff;background:var(--g)}
+button.a{background:var(--m)}button.c{background:var(--b)}button:disabled{opacity:.45;cursor:not-allowed}.rt{width:100%;border-collapse:collapse;font-size:12px;margin-top:0}.rt th,.rt td{padding:3px 6px;font-size:12px;border-bottom:1px solid var(--line);text-align:left}.rt th{color:var(--mut);font-weight:600}.an{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;margin-top:8px}@media(max-width:820px){.an{grid-template-columns:1fr}}.an h3{font-size:14px;margin:0 0 2px}.ansub{font-size:12px;color:var(--mut);margin:0 0 10px}.ar{margin-bottom:12px}.an-n{font-size:13px}.av{font-size:12px;color:var(--mut)}.ab{height:6px;background:var(--bg);border-radius:3px;margin-top:3px;overflow:hidden}.ab i{display:block;height:6px;border-radius:3px}.sr{display:grid;grid-template-columns:76px minmax(0,1fr) 52px;gap:8px;align-items:center;margin-bottom:8px;font-size:13px}.sb{display:flex;height:16px;background:var(--bg);border-radius:4px;overflow:hidden;gap:1px}.sb i{display:block;height:16px}.sv{font-size:12px;color:var(--mut);text-align:right}.sg{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--mut);margin-top:6px}.sg span{display:flex;align-items:center;gap:4px}.sg i{display:inline-block;width:10px;height:10px;border-radius:2px}.ist{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:10px;padding:12px 6px 10px;border-radius:10px;background:var(--bg);color:var(--ink)}.ist div{text-align:center}.ist svg{display:block;margin:0 auto 6px}.ist b{display:block;font-size:12px}.ist span{display:block;font-size:11px;color:var(--mut)}@media(max-width:700px){.ist{grid-template-columns:repeat(4,1fr);row-gap:12px}}.ov{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;z-index:50;padding:16px}.popb{background:var(--card);color:var(--ink);border-radius:16px;max-width:600px;width:100%;max-height:90vh;overflow:auto;box-shadow:0 10px 40px #0006}.popb .ph{background:var(--g);color:#fff;padding:14px 18px}.popb .ph b{display:block;font-size:17px}.popb .ph span{font-size:12px;opacity:.9}.popb .pbd{padding:14px 18px;font-size:14px}.popb h3{font-size:14px;margin:12px 0 6px}.popb ol,.popb ul{margin:0;padding-left:20px}.popb li{margin-bottom:6px}.popb .pf{padding:12px 18px;border-top:1px solid var(--line);text-align:right}button.pr{background:var(--mut);padding:6px 10px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}
+.k{background:var(--bg);border-radius:10px;padding:8px;text-align:center;border-top:4px solid var(--c,var(--g))}
+.k b{font-size:20px;display:block}.k span{font-size:11px;color:var(--mut)}
+.lg{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--mut);margin-top:8px}.lg i{display:inline-block;width:12px;height:8px;margin-right:4px;border-radius:2px}
+.note{font-size:12px;color:var(--mut)}.copy{max-width:1400px;margin:24px auto 0;padding:14px 16px calc(18px + env(safe-area-inset-bottom,0px));border-top:1px solid rgba(128,128,128,.3);text-align:center;font-size:12px;line-height:1.5;color:var(--mut)}.copy .li{display:table;margin-left:auto;margin-right:auto;margin-top:8px;color:#0a66c2;font-weight:600;text-decoration:none}.copy .li:hover{text-decoration:underline}.copy b{display:block;font-size:13px;margin-bottom:4px;color:inherit}
+</style></head><body>
+<script>
+/* =====================================================================
+   TEXT EDITOR: change ONLY the words between the quote marks.
+   Keep the quote marks, the commas at the end of each line, and any
+   {curly} placeholders such as {n} or {v} exactly as they are.
+   ===================================================================== */
+const TEXT={
+ title:"IFF Operations, Control Tower & Decision Simulation | Mohan Ekanathan",
+ heading:"International Freight Forwarding – Operations, Control Tower & Decision Simulation",
+ byline:"By Mohan Ekanathan",
+ intro:"Door-to-door international freight forwarding into Oman and the client site (air, sea and road; courier, LCL, FCL and DG/bulk cargo), coordinated with the client's logistics team. Set the monthly shipment plan, then watch one month of orders flow through a typical IFF process: Shipping Order, Planning, Coordination, Transit, Destination Handling, Delivery, then Reporting.",
+ planTitle:"Monthly shipment plan and transit time (editable)",
+ colCargo:"Cargo type",
+ colPlan:"Monthly shipment plan (editable)",
+ colTransit:"Transit days to Oman by mode (editable)",
+ cargo0:"Courier",
+ cargo1:"Air",
+ cargo2:"LCL",
+ cargo3:"FCL",
+ cargo4:"DG/Bulk",
+ total:"Total",
+ lblRelease:"Release pattern",
+ relRandom:"Random across the month",
+ relEven:"Evenly spaced",
+ relWeekly:"Weekly batches (day 0, 7, 14, 21, 28)",
+ relSingle:"All on day 0 (one batch)",
+ btnStart:"Start monthly cycle",
+ ctlTitle:"IFF Control Tower Panel",
+ lblPlanners:"Planners (route, mode, capacity)",
+ lblCoord:"Coordinators (docs, collection, permits)",
+ lblCustoms:"Customs / port agents",
+ lblTrucks:"Delivery trucks to client site",
+ lblErr:"Document error rate at source",
+ lblPolicy:"Delay policy",
+ polAccept:"Accept delays",
+ polExpedite:"Expedite delayed (+30% cost)",
+ btnDisrupt:"Customs disruption",
+ pbTitle:"Playback",
+ btnPause:"Pause",
+ btnResume:"Resume",
+ btnStep:"Step 1 day",
+ lblSpeed:"Simulation speed",
+ speedOne:"1 sim day = 1 real second",
+ speedMany:"{v} sim days = 1 real second",
+ speedNote:"({d} days of orders in about {s} s)",
+ legendSea:"LCL and FCL",
+ legendAlert:"Magenta outline = control tower alert (delay, rerouting, rollover or document rework)",
+ reportTitle:"Reporting and analytics (live)",
+ copyright1:"© 2026 Mohan Ekanathan. All rights reserved.",
+ copyright2:"This simulator, its design, logic and content are the original work of Mohan Ekanathan. No part of it may be copied, reproduced, distributed or used commercially without prior written permission. All figures are illustrative and do not represent any company's actual data.",
+ linkedinLabel:"Connect on LinkedIn: linkedin.com/in/mohanekanathan",
+ linkedinUrl:"https://www.linkedin.com/in/mohanekanathan/",
+ footNote:"Process stages follow a typical international freight forwarding workflow. All times, costs, mix and error rates are illustrative placeholders, not contract data.",
+ stagePlanning:"Shipment Planning",
+ stageCoordination:"Shipment Coordination",
+ stageCustoms:"Customs clearance",
+ stagePort:"Port terminal",
+ subPort:"Discharge, gate-out",
+ stageDelivery:"Delivery",
+ sub1:"Route, mode, capacity",
+ sub2:"Docs, collection, regulatory",
+ sub4:"Duty, release",
+ sub5:"POD, user notice",
+ banner:"Digitally enabled control tower: track and trace",
+ alertsRaised:"Alerts raised",
+ queue:"Queue",
+ cap:"cap",
+ transit:"Transit (air / sea / road)",
+ siteLine1:"Client",
+ siteLine2:"site",
+ deliveredCanvas:"Delivered",
+ disruption:"CUSTOMS DISRUPTION",
+ canvasFooter:"Reporting and analytics: see live dashboard above. Cargo types: courier, air, LCL, FCL, DG/bulk (tender adds planning days).",
+ kDay:"Day",
+ kDelivered:"Delivered",
+ kReleased:"Released",
+ kInFlight:"Orders in flight",
+ kPOD:"Delivered (POD)",
+ kAvg:"Avg order-to-POD",
+ kOnTime:"On-time to SLA",
+ kAlerts:"Control tower alerts",
+ kSpend:"Freight spend",
+ kBottleneck:"Bottleneck",
+ kNone:"None",
+ bnPlanning:"Planning",
+ bnCoordination:"Coordination",
+ bnCustoms:"Customs/port",
+ bnDelivery:"Delivery",
+ sumTitle:"Month-end summary",
+ sumText:"All {n} shipments delivered by day {day}. Average order-to-POD {avg} days, {ok}% on time, {alerts} control tower alerts, freight spend ${spend}.",
+ idleHint:"Press Start monthly cycle to begin",
+ popTitle:"Welcome to the International Freight Forwarding – Operations, Control Tower & Decision Simulation",
+ popSub:"By Mohan Ekanathan",
+ popIntro:"This simulator shows how one month of inbound freight moves from order release to delivery at the client site, and where queues build up.",
+ popHow:"How to use it",
+ popS1a:"Set the monthly plan.",
+ popS1b:"In the left table, enter the shipments for each cargo type and the transit days for each mode. Choose a release pattern.",
+ popS2a:"Set the resources.",
+ popS2b:"In the IFF Control Tower Panel, choose the number of planners, coordinators, customs agents and delivery trucks, plus the document error rate and delay policy.",
+ popS3a:"Click Start monthly cycle.",
+ popS3b:"Nothing runs until you do.",
+ popS4a:"Watch the canvas.",
+ popS4b:"Shipments move through Planning, Coordination, Transit, the port terminal, customs clearance and Delivery. Icon colour shows the cargo type. A magenta outline means a control tower alert.",
+ popS5a:"Control playback.",
+ popS5b:"Use Pause, Step 1 day and the speed controls above the canvas. Use Customs disruption to test a sudden slowdown.",
+ popTipsTitle:"Tips",
+ popTip1:"If a queue keeps growing, that stage needs more capacity.",
+ popTip2:"Change any input and press Start monthly cycle again to compare results.",
+ popTip3:"All times, costs and probabilities are illustrative placeholders, not contract data.",
+ popBtn:"Got it, start exploring",
+ colSla:"SLA target days, order to POD (editable)",
+ kTarget:"target",
+ ico1:"Boxes on pallet with route pin",
+ ico1s:"Planning",
+ ico2:"Globe with tick",
+ ico2s:"Coordination",
+ ico3:"Plane",
+ ico3s:"Air and courier in transit",
+ ico4:"Ship",
+ ico4s:"LCL and FCL in transit",
+ ico5:"Block",
+ ico5s:"DG/Bulk in transit",
+ ico6:"Forklift carrying a cleared box",
+ ico6s:"Destination Handling",
+ ico7:"Truck",
+ ico7s:"Delivery",
+ flow1:"Shipping Orders",
+ flow2:"Client Oman",
+ flow3:"Coordinator",
+ flow4:"Client Hub",
+ flow5:"Field Base",
+ colPlanDays:"Planning days (editable)",
+ anCardTitle:"Alerts and stage time (live)",
+ anAlertTitle:"Alert reasons, ranked",
+ anAlertSub:"Blue bar = number of alerts. Orange bar = days lost.",
+ anDaysTitle:"Where the non-transit days go, by cargo type",
+ anDaysSub:"Average days per delivered shipment. Transit is excluded.",
+ r0:"Document rework",
+ r1:"Sea transit delay",
+ r2:"Air or courier delay",
+ r3:"Red Sea / Strait of Hormuz rerouting by carrier",
+ r4:"Rollover to next carrier flight or vessel",
+ sgPlanning:"Planning",
+ sgCoordination:"Coordination",
+ sgPort:"Port terminal",
+ sgCustoms:"Customs",
+ sgDelivery:"Delivery",
+ sgQueue:"Queue wait",
+ anAlerts:"alerts",
+ anDaysLost:"days lost",
+ r5:"Port congestion",
+ r6:"Customs query or hold",
+ anPortsTitle:"Port performance",
+ anPortsSub:"Average days per delivered shipment at each port",
+ tPort:"Port",
+ tShips:"Shipments",
+ tTerm:"Terminal days",
+ tQw:"Queue wait (d)",
+ tUtil:"Utilisation",
+ tAlerts:"Alerts",
+ tName:"Resource",
+ tAvg:"Avg days",
+ tOnTime:"On time",
+ tSpend:"Spend",
+ lblAlloc:"Forwarder allocation rule",
+ alBest:"Best score",
+ alCheap:"Cheapest",
+ alFast:"Fastest",
+ alRR:"Round robin",
+ sumShip:"Shipments",
+};
+</script>
+
+<div id="pop" class="ov"><div class="popb"><div class="ph"><b data-t="popTitle"></b><span data-t="popSub"></span></div><div class="pbd"><p><span data-t="popIntro"></span></p><h3><span data-t="popHow"></span></h3><ol><li><b data-t="popS1a"></b> <span data-t="popS1b"></span></li><li><b data-t="popS2a"></b> <span data-t="popS2b"></span></li><li><b data-t="popS3a"></b> <span data-t="popS3b"></span></li><li><b data-t="popS4a"></b> <span data-t="popS4b"></span></li><li><b data-t="popS5a"></b> <span data-t="popS5b"></span></li></ol><h3><span data-t="popTipsTitle"></span></h3><ul><li><span data-t="popTip1"></span></li><li><span data-t="popTip2"></span></li><li><span data-t="popTip3"></span></li></ul></div><div class="pf"><button id="popOk" data-t="popBtn"></button></div></div></div>
+<header><div class="hd"><div><h1 data-t="heading"></h1><div class="by" data-t="byline"></div>
+<p data-t="intro"></p></div></div></header>
+<main>
+<div class="lay"><aside>
+<div class="card"><b data-t="planTitle"></b>
+<table class="pt"><tr><th data-t="colCargo"></th><th data-t="colPlan"></th><th data-t="colPlanDays"></th><th data-t="colTransit"></th><th data-t="colSla"></th></tr>
+<tr><td data-t="cargo0"></td><td><input type="number" id="n0" min="0" value="70"></td><td><input type="number" id="p0" min="0.1" step="0.1" value="0.55"></td><td><input type="number" id="t0" min="0.5" step="0.5" value="7"></td><td><input type="number" id="s0" min="1" step="1" value="12"></td></tr>
+<tr><td data-t="cargo1"></td><td><input type="number" id="n1" min="0" value="15"></td><td><input type="number" id="p1" min="0.1" step="0.1" value="3"></td><td><input type="number" id="t1" min="0.5" step="0.5" value="5"></td><td><input type="number" id="s1" min="1" step="1" value="12"></td></tr>
+<tr><td data-t="cargo2"></td><td><input type="number" id="n2" min="0" value="15"></td><td><input type="number" id="p2" min="0.1" step="0.1" value="3"></td><td><input type="number" id="t2" min="0.5" step="0.5" value="50"></td><td><input type="number" id="s2" min="1" step="1" value="60"></td></tr>
+<tr><td data-t="cargo3"></td><td><input type="number" id="n3" min="0" value="4"></td><td><input type="number" id="p3" min="0.1" step="0.1" value="4"></td><td><input type="number" id="t3" min="0.5" step="0.5" value="35"></td><td><input type="number" id="s3" min="1" step="1" value="60"></td></tr>
+<tr><td data-t="cargo4"></td><td><input type="number" id="n4" min="0" value="2"></td><td><input type="number" id="p4" min="0.1" step="0.1" value="5"></td><td><input type="number" id="t4" min="0.5" step="0.5" value="35"></td><td><input type="number" id="s4" min="1" step="1" value="55"></td></tr>
+<tr><td><b data-t="total"></b></td><td><b id="tot">106</b></td><td></td><td></td><td></td></tr></table>
+<div class="ctl" style="margin-top:12px"><div><label data-t="lblRelease"></label><select id="rp"><option value="random" data-t="relRandom"></option><option value="even" data-t="relEven"></option><option value="weekly" data-t="relWeekly"></option><option value="single" data-t="relSingle"></option></select></div>
+<div style="display:flex;align-items:end"><button id="rs" style="width:100%" data-t="btnStart"></button></div></div></div>
+<div class="card"><b data-t="ctlTitle"></b>
+<div class="ctl" style="margin-top:8px">
+<div><label><span data-t="lblPlanners"></span>: <span id="v1">1</span></label><input type="range" id="pl" min="1" max="4" value="1"></div>
+<div><label><span data-t="lblCoord"></span>: <span id="v2">1</span></label><input type="range" id="co" min="1" max="4" value="1"></div>
+<div><label><span data-t="lblCustoms"></span>: <span id="v3">1</span></label><input type="range" id="cu" min="1" max="4" value="1"></div>
+<div><label><span data-t="lblTrucks"></span>: <span id="v4">1</span></label><input type="range" id="tr" min="1" max="12" value="1"></div>
+<div><label><span data-t="lblErr"></span>: <span id="v5">10</span>%</label><input type="range" id="er" min="0" max="40" value="10"></div>
+<div><label data-t="lblPolicy"></label><select id="pol"><option value="acc" data-t="polAccept"></option><option value="exp" data-t="polExpedite"></option></select></div>
+<div><label data-t="lblAlloc"></label><select id="al"><option value="score" data-t="alBest"></option><option value="cheap" data-t="alCheap"></option><option value="fast" data-t="alFast"></option><option value="rr" data-t="alRR"></option></select></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><button id="ds" class="a" data-t="btnDisrupt"></button></div>
+</div></div>
+</aside><section>
+<div class="card" id="pb" style="position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:8px 12px">
+<b data-t="pbTitle"></b><span id="dyb" style="font-weight:700;color:var(--g);min-width:150px">Day 0 / 30</span>
+<button id="pz" class="c" data-t="btnPause"></button><button id="st1" class="a" data-t="btnStep"></button>
+<div style="flex:1;min-width:230px"><label><span data-t="lblSpeed"></span>: <span id="vs"></span></label><input type="range" id="sp" min="0.25" max="30" step="0.25" value="1"></div>
+<span style="display:flex;gap:6px;flex-wrap:wrap"><button id="pr0" class="pr">0.5x</button><button id="pr1" class="pr">1x</button><button id="pr2" class="pr">2x</button><button id="pr3" class="pr">5x</button><button id="pr4" class="pr">10x</button><button id="pr5" class="pr">20x</button></span>
+</div>
+<div class="card wrap"><canvas id="cv" width="960" height="440"></canvas>
+<div class="ist"><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="a1" viewBox="0 0 64 64"><path d="M32 1c-5 0-8.5 3.5-8.5 8.5 0 6.5 8.5 14 8.5 14s8.5-7.5 8.5-14C40.5 4.5 37 1 32 1z"/><circle cx="32" cy="9.5" r="3"/><g transform="translate(8 16) scale(.75)" stroke-width="4"><rect x="6" y="26" width="24" height="16"/><rect x="34" y="26" width="24" height="16"/><rect x="20" y="10" width="24" height="16"/><path d="M32 10v5M18 26v5M46 26v5"/><path d="M4 42h56v5H4z"/><path d="M8 47v7M32 47v7M56 47v7"/><path d="M4 54h56"/></g></symbol>
+<symbol id="a2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3.6 9H20.4M3.6 15H20.4"/><ellipse cx="12" cy="12" rx="4.5" ry="9"/><circle cx="18.5" cy="18.5" r="6.4" style="fill:var(--bg)" stroke="none"/><circle cx="18.5" cy="18.5" r="5.2" fill="currentColor" stroke="none"/><path d="M15.9 18.7L17.9 20.7L21.2 16.5" style="stroke:var(--bg)" stroke-width="1.8"/></symbol>
+<symbol id="a3" viewBox="-10 -10 20 20"><path d="M8 0L3 -1.6L-1 -8L-3.5 -8L-2.5 -1.8L-6 -1.4L-7.5 -4L-9 -4L-8 0L-9 4L-7.5 4L-6 1.4L-2.5 1.8L-3.5 8L-1 8L3 1.6Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="a4" viewBox="-10 -10 20 20"><g fill="currentColor" stroke="none"><path d="M-9 0L9 0L6 4.5L-6 4.5Z"/><rect x="-7" y="-3.5" width="3.4" height="3.5"/><rect x="-3.2" y="-3.5" width="3.4" height="3.5"/><rect x="0.6" y="-3.5" width="3.4" height="3.5"/><rect x="4.4" y="-6" width="3.4" height="6"/></g></symbol>
+<symbol id="a5" viewBox="-10 -10 20 20"><rect x="-5" y="-3" width="10" height="6" fill="currentColor" stroke="none"/></symbol>
+<symbol id="a6" viewBox="0 0 64 64"><path d="M6 44V30h26v14"/><path d="M10 30V14h14l4 16"/><path d="M38 10v42"/><path d="M38 51h20"/><circle cx="16" cy="51" r="5"/><circle cx="30" cy="51" r="5"/><path d="M43 29H57V49H43Z"/><path d="M43 35H57"/><path d="M46 43L49 46L54 40"/></symbol>
+<symbol id="a7" viewBox="-10 -10 20 20"><g stroke="none"><rect x="-9" y="-5" width="11" height="8" fill="currentColor"/><rect x="3" y="-2.5" width="6" height="5.5" fill="currentColor"/><rect x="5" y="-1.5" width="3" height="2" style="fill:var(--bg)"/><circle cx="-5" cy="3.5" r="2" fill="#555"/><circle cx="5" cy="3.5" r="2" fill="#555"/></g></symbol>
+</defs></svg><div><svg width="44" height="44" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><use href="#a1"/></svg><b data-t="ico1"></b><span data-t="ico1s"></span></div><div><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#a2"/></svg><b data-t="ico2"></b><span data-t="ico2s"></span></div><div><svg width="44" height="44" viewBox="0 0 20 20"><use href="#a3"/></svg><b data-t="ico3"></b><span data-t="ico3s"></span></div><div><svg width="44" height="44" viewBox="0 0 20 20"><use href="#a4"/></svg><b data-t="ico4"></b><span data-t="ico4s"></span></div><div><svg width="44" height="44" viewBox="0 0 20 20"><use href="#a5"/></svg><b data-t="ico5"></b><span data-t="ico5s"></span></div><div><svg width="44" height="44" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><use href="#a6"/></svg><b data-t="ico6"></b><span data-t="ico6s"></span></div><div><svg width="44" height="44" viewBox="0 0 20 20"><use href="#a7"/></svg><b data-t="ico7"></b><span data-t="ico7s"></span></div></div>
+<div class="lg"><span><i style="background:#f2b600"></i><span data-t="cargo0"></span></span><span><i style="background:#7b2fbe"></i><span data-t="cargo1"></span></span><span><i style="background:#00963f"></i><span data-t="legendSea"></span></span><span><i style="background:#0077c8"></i><span data-t="cargo4"></span></span><span data-t="legendAlert"></span></div></div>
+<div class="card" id="sumc" style="display:none"></div>
+<div class="card"><b data-t="anCardTitle"></b><div class="an"><div><h3 data-t="anAlertTitle"></h3><p class="ansub" data-t="anAlertSub"></p><div id="an1"></div></div><div><h3 data-t="anDaysTitle"></h3><p class="ansub" data-t="anDaysSub"></p><div id="an2"></div></div></div><div style="margin-top:22px"><h3 data-t="anPortsTitle"></h3><p class="ansub" data-t="anPortsSub"></p><div id="an3"></div></div></div>
+<div class="card"><b data-t="reportTitle"></b><div class="kpis" id="kp" style="margin-top:8px"></div></div>
+<p class="note" data-t="footNote"></p>
+</section></div>
+</main>
+<footer class="copy"><b data-t="copyright1"></b><span data-t="copyright2"></span><a id="li" class="li" target="_blank" rel="noopener noreferrer" data-t="linkedinLabel"></a></footer>
+<script>
+/* ===== EDIT ME: all assumptions in one place (days, USD, probabilities) ===== */
+const CONFIG={
+ cargoColors:["#f2b600","#7b2fbe","#00963f","#00963f","#0077c8"],  // icon colors: Courier, Air, LCL, FCL, DG/bulk
+ // cargo types in order: Courier, Air, LCL, FCL, DG/bulk
+ cargoTypes:[TEXT.cargo0,TEXT.cargo1,TEXT.cargo2,TEXT.cargo3,TEXT.cargo4],
+ releasePattern:"random",              // release pattern: random, even, weekly, single (also selectable on the page)
+ monthDays:30,                         // length of the monthly cycle
+ monthly:[70,15,15,4,2],              // default shipments per month: Courier, Air, LCL, FCL, DG/bulk (also editable on the page)
+ cost:[600,1900,900,1400,2400],        // average USD per shipment
+ transitDays:[7,5,50,35,35],
+ slaDays:[12,12,60,60,55],            // SLA target days (order to POD) per mode: Courier, Air, LCL, FCL, DG/bulk (also editable on the page)
+          // transit days to Oman per mode: Courier, Air, LCL, FCL, DG/bulk (also editable on the page)
+ planningDaysByMode:[0.55,3,3,4,5],   // planning days per mode: Courier, Air, LCL, FCL, DG/bulk (also editable on the page)
+ coordinationDays:[1,2],               // documents, collection, regulatory checks
+ delayProb:{fast:.08,sea:.22}, maxDelayDays:{fast:2,sea:6},
+ expediteCostUplift:1.3,
+ customsBaseDays:1,                    // customs clearance base days per shipment (before the agent's time factor)
+ ports:[{n:"Sohar",air:0,share:.60,slots:6,dmin:1,dmax:3,cc:.08,cmin:2,cmax:5,road:2.5},{n:"Salalah",air:0,share:.25,slots:4,dmin:1,dmax:3,cc:.06,cmin:2,cmax:5,road:3},{n:"Duqm",air:0,share:.15,slots:3,dmin:1,dmax:2,cc:.04,cmin:1,cmax:4,road:2},{n:"Muscat Airport",air:1,share:1,slots:5,dmin:.5,dmax:1.5,cc:.05,cmin:1,cmax:2,road:1.5}],  // share = share of sea cargo; slots = shipments at once; cc = congestion chance; road = days to client site
+ forwarders:[
+  {id:"FF-01",c:[1, 1, 0, 0],cap:8,tf:1.00,df:1.00,er:0.10,ri:100},
+  {id:"FF-02",c:[1, 1, 1, 0],cap:10,tf:0.97,df:0.80,er:0.08,ri:105},
+  {id:"FF-03",c:[0, 1, 1, 0],cap:6,tf:1.05,df:1.20,er:0.12,ri:92},
+  {id:"FF-04",c:[0, 0, 0, 1],cap:7,tf:0.95,df:0.90,er:0.07,ri:115},
+  {id:"FF-05",c:[1, 0, 0, 1],cap:9,tf:1.02,df:1.10,er:0.11,ri:98},
+  {id:"FF-06",c:[0, 1, 0, 0],cap:6,tf:1.00,df:1.00,er:0.10,ri:100},
+  {id:"FF-07",c:[1, 1, 0, 1],cap:10,tf:0.98,df:0.85,er:0.09,ri:108},
+  {id:"FF-08",c:[0, 1, 1, 0],cap:5,tf:1.08,df:1.30,er:0.14,ri:90},
+  {id:"FF-09",c:[1, 1, 0, 1],cap:9,tf:1.00,df:1.00,er:0.10,ri:103},
+  {id:"FF-10",c:[1, 1, 1, 1],cap:12,tf:1.03,df:1.10,er:0.12,ri:110}],  // c = serves [LCL,FCL,DG/Bulk,Air]; cap = shipments at once; tf = transit factor; df = delay chance factor; er = document error rate; ri = rate index
+ couriers:[{id:"C1",cap:20,tf:.98,df:.9,er:.08,ri:105},{id:"C2",cap:16,tf:1.02,df:1.1,er:.12,ri:95}],
+ customs:[{id:"CA1",tf:1.00,q:.05,p:[1,1,0,1],share:.55},{id:"CA2",tf:.95,q:.07,p:[1,0,1,1],share:.45}],  // p = clears at [Sohar,Salalah,Duqm,Muscat Airport]; q = query or hold chance
+ score:{ontime:.5,cost:.3,speed:.2},   // weights for the Best score allocation rule
+ events:{rerouteProb:.05,rerouteDays:[5,10],rolloverProb:[.03,.05,.06,.06,.06],rolloverDays:[[1,2],[1,3],[3,7],[3,7],[3,7]]}  // Red Sea / Hormuz rerouting chance and days (sea only); rollover chance and days per cargo type
+};
+/* ===== end of editable assumptions ===== */
+const g=id=>document.getElementById(id),cv=g("cv"),x=cv.getContext("2d");
+/* sharp canvas: match the drawing buffer to the on-screen size and pixel density */
+function fitCanvas(){const w=Math.max(700,cv.clientWidth||960),r=Math.max(1,window.devicePixelRatio||1),k=w/960*r,W=Math.round(960*k),H=Math.round(440*k);if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}x.setTransform(k,0,0,k,0,0);x.imageSmoothingEnabled=true;x.imageSmoothingQuality="high";if(typeof draw==="function"){try{draw()}catch(e){}}}
+fitCanvas();window.addEventListener("resize",fitCanvas);if(window.ResizeObserver)new ResizeObserver(fitCanvas).observe(cv);
+const CC=CONFIG.cargoColors;
+const TY=CONFIG.cargoTypes,LY=[140,185,230,275,320],COST=CONFIG.cost;
+const ST=[null,TEXT.stagePlanning,TEXT.stageCoordination,null,TEXT.stageCustoms,TEXT.stageDelivery],CX=[0,160,300,0,700,815],PX=575,PT=[96,172,248,324];
+const pick=a=>a[Math.floor(Math.random()*a.length)],lerp=(a,b,t)=>a+(b-a)*Math.min(1,Math.max(0,t)),R=Math.random;
+const EV=CONFIG.events;
+const PORTS=CONFIG.ports,CUST=CONFIG.customs,RES=[...CONFIG.forwarders.map(f=>({kind:"f",...f})),...CONFIG.couriers.map(c=>({kind:"c",...c}))],RRP={};
+let PQ=PORTS.map(()=>0);
+const MD=typeof CONFIG!=="undefined"&&CONFIG.monthDays||30;
+let S,day,acc,st,paused=false,disrupt,Q=[0,0,0,0,0,0],sched=[],total=0,done=false;
+let idle=true;
+function reset(){idle=false;g("pz").disabled=false;g("st1").disabled=false;S=[];day=0;acc=0;disrupt=0;done=false;paused=false;g("pz").textContent=TEXT.btnPause;g("sumc").style.display="none";
+ st={del:0,ok:0,sum:0,spend:0,al:0,by:[0,1,2,3,4].map(()=>({n:0,sum:0,ok:0})),ar:[0,1,2,3,4,5,6].map(()=>({n:0,d:0})),sg:[0,1,2,3,4].map(()=>[0,0,0,0,0,0]),load:RES.map(()=>0),rs:RES.map(()=>({n:0,sum:0,ok:0,al:0,sp:0,li:0})),ps:PORTS.map(()=>({n:0,term:0,qw:0,al:0,li:0})),as:CUST.map(()=>({n:0,sum:0,ok:0,al:0}))};sched=[];
+ const rp=g("rp").value,bd=[];for(let k=0;k*7<MD;k++)bd.push(k*7);
+ for(let t=0;t<5;t++){const n=Math.max(0,Math.floor(+g("n"+t).value||0));for(let i=0;i<n;i++){
+  const d=rp==="even"?(i+.5)*MD/n:rp==="weekly"?bd[Math.floor(i*bd.length/n)]:rp==="single"?0:R()*MD;sched.push({d,t})}}
+ sched.sort((a,b)=>a.d-b.d);total=sched.length}
+const fmt=(t,o)=>t.replace(/\{(\w+)\}/g,(m,k)=>o[k]);
+const speedLabel=v=>(v==1?TEXT.speedOne:fmt(TEXT.speedMany,{v}))+" "+fmt(TEXT.speedNote,{d:MD,s:Math.round(MD/v)});
+function showSummary(){const el=g("sumc");el.style.display="block";
+ const rows=st.by.map((b,i)=>`<tr><td>${TY[i]}</td><td>${b.n}</td><td>${b.n?(b.sum/b.n).toFixed(1):"-"} d</td><td>${b.n?Math.round(b.ok/b.n*100)+"%":"-"}</td></tr>`).join("");
+ el.innerHTML=`<b>${TEXT.sumTitle}</b><p style="margin:6px 0">${fmt(TEXT.sumText,{n:st.del,day:Math.ceil(day),avg:(st.sum/Math.max(1,st.del)).toFixed(1),ok:Math.round(st.ok/Math.max(1,st.del)*100),alerts:st.al,spend:Math.round(st.spend).toLocaleString()})}</p><table><tr><th>${TEXT.colCargo}</th><th>${TEXT.sumShip}</th><th>${TEXT.kAvg}</th><th>${TEXT.kOnTime}</th></tr>${rows}</table>`}
+function tb(s){return Math.max(.5,+g("t"+s.ty).value||0)}
+function dur(s,i){switch(i){
+ case 1:return Math.max(.1,+g("p"+s.ty).value||0);
+ case 2:return CONFIG.coordinationDays[0]+R()*(CONFIG.coordinationDays[1]-CONFIG.coordinationDays[0]);
+ case 3:return tb(s)*(.9+R()*.25)*RES[s.res].tf+s.dl;
+ case 4:if(s.sub===0){const P=PORTS[s.port];let d=P.dmin+R()*(P.dmax-P.dmin);if(R()<P.cc){const e=P.cmin+Math.floor(R()*(P.cmax-P.cmin+1));d+=e;s.ex=1;raise(5,e,s)}return d}
+  else{const A=CUST[s.agent];let d=CONFIG.customsBaseDays*A.tf;if(R()<A.q){const e=1+Math.floor(R()*2);d+=e;s.ex=1;raise(6,e,s)}return d}
+ default:return PORTS[s.port].road*(.8+R()*.4)}}
+function raise(r,d,s){st.al++;st.ar[r].n++;st.ar[r].d+=d;if(s){if(r<=4)st.rs[s.res].al++;else if(r===5)st.ps[s.port].al++;else st.as[s.agent].al++}}
+function pickAgent(p){const el=CUST.map((a,i)=>({a,i})).filter(o=>o.a.p[p]);if(!el.length)return 0;const tot=el.reduce((x0,o)=>x0+o.a.share,0);let r=R()*tot;for(const o of el){r-=o.a.share;if(r<=0)return o.i}return el[el.length-1].i}
+function pickPort(ty){if(ty<2)return PORTS.findIndex(p=>p.air);const el=PORTS.map((p,i)=>({p,i})).filter(o=>!o.p.air);const tot=el.reduce((x0,o)=>x0+o.p.share,0);let r=R()*tot;for(const o of el){r-=o.p.share;if(r<=0)return o.i}return el[el.length-1].i}
+function pickRes(ty){const el=RES.map((r,i)=>({r,i})).filter(o=>ty===0?o.r.kind==="c":(o.r.kind==="f"&&o.r.c[ty===1?3:ty-2]));if(!el.length)return 0;
+ const rule=g("al").value;let pool=el.filter(o=>st.load[o.i]<o.r.cap);if(!pool.length)pool=[el.reduce((a,b)=>st.load[a.i]/a.r.cap<=st.load[b.i]/b.r.cap?a:b)];let ch;
+ if(rule==="cheap")ch=pool.reduce((a,b)=>a.r.ri<=b.r.ri?a:b);
+ else if(rule==="fast")ch=pool.reduce((a,b)=>a.r.tf<=b.r.tf?a:b);
+ else if(rule==="rr"){RRP[ty]=(RRP[ty]||0)+1;ch=pool[RRP[ty]%pool.length]}
+ else{const mo=Math.max(...pool.map(o=>1/o.r.df)),mc=Math.max(...pool.map(o=>100/o.r.ri)),ms=Math.max(...pool.map(o=>1/o.r.tf)),w=CONFIG.score,sc=o=>w.ontime*(1/o.r.df)/mo+w.cost*(100/o.r.ri)/mc+w.speed*(1/o.r.tf)/ms;ch=pool.reduce((a,b)=>sc(a)>=sc(b)?a:b)}
+ st.load[ch.i]++;return ch.i}
+function spawn(ty){
+ const s={ty:ty===0||ty===1?ty:ty,st:1,ph:"q",t:0,d:0,age:0,ex:0,dl:0,sd:[0,0,0,0,0,0,0],sub:0,pq:0};
+ const k=ty===0?0:ty===1?1:0;s.ty=ty;s.sla=Math.max(1,+g("s"+ty).value||0);
+ s.res=pickRes(ty);s.port=pickPort(ty);let c=COST[ty]*(.7+R()*.6)*RES[s.res].ri/100;
+ const sea=ty>=2,ri=(a,b)=>a+Math.floor(R()*(b-a+1));
+ if(R()<Math.min(.95,(ty<2?CONFIG.delayProb.fast:CONFIG.delayProb.sea)*RES[s.res].df)){let d=Math.ceil(R()*(ty<2?CONFIG.maxDelayDays.fast:CONFIG.maxDelayDays.sea));if(g("pol").value==="exp"&&d>1){d=1;c*=CONFIG.expediteCostUplift}s.dl+=d;s.ex=1;raise(sea?1:2,d,s)}
+ if(sea&&R()<EV.rerouteProb){const d=ri(EV.rerouteDays[0],EV.rerouteDays[1]);s.dl+=d;s.ex=1;raise(3,d,s)}
+ if(R()<EV.rolloverProb[ty]){const d=ri(EV.rolloverDays[ty][0],EV.rolloverDays[ty][1]);s.dl+=d;s.ex=1;raise(4,d,s)}
+ s.cost=c;st.spend+=c;S.push(s)}
+function cap(i){const v=id=>+g(id).value;return i===1?v("pl")*2:i===2?v("co")*2:i===3?1e9:i===4?Math.max(1,Math.floor(v("cu")*2*(disrupt>0?.35:1))):v("tr")}
+function step(dt){day+=dt;if(disrupt>0)disrupt-=dt;while(sched.length&&sched[0].d<=day)spawn(sched.shift().t);
+ const act=[0,0,0,0,0,0],ap=PORTS.map(()=>0),ac=CUST.map(()=>0);for(const s of S)if(s.ph==="p"){if(s.st===4){if(s.sub===0)ap[s.port]++;else ac[s.agent]++}else act[s.st]++}
+ const tcs=cap(4),cc=CUST.map(a=>Math.max(1,Math.round(tcs*a.share)));
+ for(const s of S){s.t+=dt;s.age+=dt;
+  if(s.ph==="q"){if(s.st===4&&s.sub===0)s.pq+=dt;let ok;
+   if(s.st===4){if(s.sub===0){ok=ap[s.port]<PORTS[s.port].slots;if(ok)ap[s.port]++}else{ok=ac[s.agent]<cc[s.agent];if(ok)ac[s.agent]++}}
+   else{ok=act[s.st]<cap(s.st);if(ok)act[s.st]++}
+   if(ok){s.ph="p";s.t=0;s.d=dur(s,s.st)}}
+  else if(s.t>=s.d){
+   if(s.st===2&&R()<(+g("er").value/100)*RES[s.res].er/.10&&!s.rw){s.sd[2]+=s.d;s.rw=1;s.t=0;s.d=1+R();s.ex=1;raise(0,s.d,s);continue}
+   if(s.st===4&&s.sub===0){s.sd[4]+=s.d;s.sub=1;s.t=0;s.ph="q";s.agent=pickAgent(s.port);continue}
+   s.sd[s.st===4?6:s.st]+=s.d;s.rw=0;s.st++;s.t=0;if(s.st===4){s.sub=0;st.load[s.res]--}if(s.st>5){s.done=1;st.del++;st.sum+=s.age;const ok=s.age<=s.sla;if(ok)st.ok++;const b=st.by[s.ty];b.n++;b.sum+=s.age;if(ok)b.ok++;{const g5=st.sg[s.ty],qw=Math.max(0,s.age-s.sd.reduce((a,v)=>a+v,0));g5[0]+=s.sd[1];g5[1]+=s.sd[2];g5[2]+=s.sd[4];g5[3]+=s.sd[6];g5[4]+=s.sd[5];g5[5]+=qw;
+    const r=st.rs[s.res];r.n++;r.sum+=s.age;if(ok)r.ok++;r.sp+=s.cost;const p=st.ps[s.port];p.n++;p.term+=s.sd[4];p.qw+=s.pq;const a=st.as[s.agent];a.n++;a.sum+=s.age;if(ok)a.ok++}continue}
+   s.ph=s.st===3?"p":"q";if(s.st===3)s.d=dur(s,3)}}
+ S=S.filter(s=>!s.done);RES.forEach((r,i)=>st.rs[i].li+=st.load[i]*dt);PORTS.forEach((p,i)=>st.ps[i].li+=ap[i]*dt);Q=[0,0,0,0,0,0];const pc=[0,0,0,0,0,0],pcp=PORTS.map(()=>0),pqn=PORTS.map(()=>0);PQ=PORTS.map(()=>0);
+ for(const s of S){const i=s.st,c=CX[i];
+  if(i===3){s.x=lerp(395,520,s.t/s.d);s.y=LY[s.ty]}
+  else if(i===4&&s.sub===0){const P=s.port,L0=PX-44,t0=PT[P];if(s.ph==="p"){const k=pcp[P]++;s.x=L0+16+(k%3)*28;s.y=t0+38+Math.floor(k/3)*18;s.q=0}else{const q=pqn[P]++;PQ[P]++;Q[4]++;s.x=L0+8+(q%12)*7;s.y=t0+63;s.q=1}}
+  else if(s.ph==="p"){const k=pc[i]++;{s.x=c-24+(k%3)*24;s.y=125+Math.floor(k/3)*20}}
+  else{const q=Q[i]++;if(i===1||i===2||i===4){s.x=c-30+(q%3)*30;s.y=266+Math.floor(q/3)*24}else{s.x=c-34+(q%7)*10;s.y=262+Math.floor(q/7)*10}}}
+}
+function docIcon(px,py,c){x.fillStyle=c||"#00963f";x.beginPath();x.moveTo(px-6,py-8);x.lineTo(px+2,py-8);x.lineTo(px+6,py-4);x.lineTo(px+6,py+8);x.lineTo(px-6,py+8);x.closePath();x.fill();
+ x.strokeStyle="#fff";x.lineWidth=1.8;x.lineCap="round";x.lineJoin="round";x.beginPath();x.moveTo(px-3,py+1);x.lineTo(px-0.5,py+4);x.lineTo(px+3.5,py-2);x.stroke();x.lineWidth=1;x.lineCap="butt"}
+function forklift(px,py,c){x.fillStyle=c;x.fillRect(px-6,py-1,9,5);x.fillRect(px+3,py-7,1.8,13);x.fillRect(px+3,py+3.5,6,1.5);
+ x.strokeStyle=c;x.lineWidth=1.4;x.beginPath();x.moveTo(px-5,py-1);x.lineTo(px-5,py-5);x.lineTo(px-1,py-5);x.stroke();x.lineWidth=1;
+ x.fillStyle="#222";[px-3.5,px+0.5].forEach(w=>{x.beginPath();x.arc(w,py+5.5,1.7,0,7);x.fill()})}
+function comboS(px,py,c){x.save();x.translate(px-6.5,py);x.scale(.7,.7);docIcon(0,0,c);x.restore();x.save();x.translate(px+6,py);x.scale(.7,.7);forklift(0,0,c);x.restore()}
+const OW=s=>(s.st===4&&!s.sub)?(s.q?9:19):(s.st===1||s.st===2||s.st===4)?26:((s.st===3&&s.ty<4)||s.st>3)?22:13,OH=s=>(s.st===4&&!s.sub)?(s.q?9:19):(s.st===1||s.st===2||s.st===4)?24:((s.st===3&&s.ty<4)||s.st>3)?18:9;
+function forkBox(px,py,c,k){k=k||1;x.save();x.translate(px-10*k,py-10*k);x.scale(.3125*k,.3125*k);x.strokeStyle=c;x.lineWidth=5.5;x.lineCap="round";x.lineJoin="round";
+ x.beginPath();x.moveTo(6,44);x.lineTo(6,30);x.lineTo(32,30);x.lineTo(32,44);x.moveTo(10,30);x.lineTo(10,14);x.lineTo(24,14);x.lineTo(28,30);
+ x.moveTo(38,10);x.lineTo(38,52);x.moveTo(38,51);x.lineTo(58,51);x.moveTo(43,29);x.lineTo(57,29);x.lineTo(57,49);x.lineTo(43,49);x.closePath();
+ x.moveTo(43,35);x.lineTo(57,35);x.moveTo(46,43);x.lineTo(49,46);x.lineTo(54,40);x.stroke();
+ [[16,51],[30,51]].forEach(w=>{x.beginPath();x.arc(w[0],w[1],5,0,7);x.stroke()});x.restore()}
+let BG="#fff";
+const PLP=typeof Path2D!=="undefined"?["M50 2a12 12 0 0 0-12 12c0 9 12 24 12 24s12-15 12-24A12 12 0 0 0 50 2zm0 7.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9z","M18 57L4 50l33-12 13 6z","M82 57l14-7-33-12-13 6z","M18 59l32 14v25L18 84z","M50 73l32-14v25L50 98z"].map(d=>new Path2D(d)):[];
+function palletPin(px,py,c){x.save();x.translate(px-10,py-10);x.scale(.3125,.3125);x.strokeStyle=c;x.lineWidth=5.5;x.lineCap="round";x.lineJoin="round";
+ x.beginPath();x.moveTo(32,1);x.bezierCurveTo(27,1,23.5,4.5,23.5,9.5);x.bezierCurveTo(23.5,16,32,23.5,32,23.5);x.bezierCurveTo(32,23.5,40.5,16,40.5,9.5);x.bezierCurveTo(40.5,4.5,37,1,32,1);x.stroke();
+ x.beginPath();x.arc(32,9.5,3,0,7);x.stroke();
+ x.save();x.translate(8,16);x.scale(.75,.75);x.lineWidth=7.3;
+ x.strokeRect(6,26,24,16);x.strokeRect(34,26,24,16);x.strokeRect(20,10,24,16);x.strokeRect(4,42,56,5);
+ x.beginPath();x.moveTo(32,10);x.lineTo(32,15);x.moveTo(18,26);x.lineTo(18,31);x.moveTo(46,26);x.lineTo(46,31);
+ x.moveTo(8,47);x.lineTo(8,54);x.moveTo(32,47);x.lineTo(32,54);x.moveTo(56,47);x.lineTo(56,54);x.moveTo(4,54);x.lineTo(60,54);x.stroke();x.restore();x.restore()}
+function planBox(px,py,c){if(!PLP.length)return box(px,py,c);x.save();x.translate(px-12,py-12);x.scale(.24,.24);x.fillStyle=c;PLP.forEach((p,i)=>x.fill(p,i?"nonzero":"evenodd"));
+ x.strokeStyle=BG;x.lineWidth=4;x.lineCap="round";x.lineJoin="round";x.stroke(new Path2D("M18 57l32 14 32-14M50 44v27"));x.restore()}
+function globeCheck(px,py,c){x.save();x.translate(px-10,py-10);x.scale(20/24,20/24);x.strokeStyle=c;x.lineWidth=2.1;x.lineCap="round";x.lineJoin="round";
+ x.beginPath();x.arc(12,12,9,0,7);x.stroke();
+ x.beginPath();x.moveTo(3.6,9);x.lineTo(20.4,9);x.moveTo(3.6,15);x.lineTo(20.4,15);x.stroke();
+ x.beginPath();x.ellipse(12,12,4.5,9,0,0,7);x.stroke();
+ x.fillStyle=BG;x.beginPath();x.arc(18.5,18.5,6.4,0,7);x.fill();
+ x.fillStyle=c;x.beginPath();x.arc(18.5,18.5,5.2,0,7);x.fill();
+ x.strokeStyle=BG;x.lineWidth=1.8;x.beginPath();x.moveTo(15.9,18.7);x.lineTo(17.9,20.7);x.lineTo(21.2,16.5);x.stroke();x.restore()}
+function box(px,py,c){x.fillStyle=c;x.fillRect(px-5,py-4,10,8);x.fillStyle="rgba(255,255,255,.65)";x.fillRect(px-1,py-4,2,8)}
+function truck(px,py,c){x.fillStyle=c;x.fillRect(px-9,py-5,11,8);x.fillRect(px+3,py-2.5,6,5.5);x.fillStyle="#fff";x.fillRect(px+5,py-1.5,3,2);
+ x.fillStyle="#222";[px-5,px+5].forEach(w=>{x.beginPath();x.arc(w,py+3.5,2,0,7);x.fill()})}
+function ship(px,py,c){x.fillStyle=c;x.beginPath();x.moveTo(px-9,py);x.lineTo(px+9,py);x.lineTo(px+6,py+4.5);x.lineTo(px-6,py+4.5);x.closePath();x.fill();
+ x.fillRect(px-7,py-3.5,3.4,3.5);x.fillRect(px-3.2,py-3.5,3.4,3.5);x.fillRect(px+0.6,py-3.5,3.4,3.5);x.fillRect(px+4.4,py-6,3.4,6)}
+function plane(px,py,c){x.fillStyle=c;const u=[[8,0],[3,-1.6],[-1,-8],[-3.5,-8],[-2.5,-1.8],[-6,-1.4],[-7.5,-4],[-9,-4],[-8,0]];
+ x.beginPath();u.forEach((p,i)=>i?x.lineTo(px+p[0],py+p[1]):x.moveTo(px+p[0],py+p[1]));for(let i=u.length-2;i>=0;i--)x.lineTo(px+u[i][0],py-u[i][1]);x.closePath();x.fill()}
+function draw(){const ink=getComputedStyle(document.body).color,mut="#8a9a8e";BG=getComputedStyle(cv).backgroundColor||"#fff";x.clearRect(0,0,960,440);
+ x.fillStyle="#0077c8";x.fillRect(10,8,940,26);x.fillStyle="#fff";x.font="bold 12px Segoe UI,Arial";
+ x.fillText(TEXT.banner+"   |   "+TEXT.alertsRaised+": "+st.al,20,25);
+ const FL=[TEXT.flow1,TEXT.flow2,TEXT.flow3,TEXT.flow4,TEXT.flow5];const bx=14,bw=90,bus=7,rb=111,dy=110,dh=22,dg=14,top=70,cs=[0,1,2,3].map(i=>dy+i*(dh+dg)+dh/2),mid=(cs[1]+cs[2])/2;
+ x.fillStyle=ink;x.font="bold 11px Segoe UI,Arial";x.textAlign="left";const hw=FL[0].split(" ");x.fillText(hw[0],bx,52);x.fillText(hw.slice(1).join(" "),bx,64);
+ x.strokeStyle=ink;x.lineWidth=1.5;x.beginPath();x.moveTo(bus,top);x.lineTo(bus,cs[3]);
+ cs.forEach(c=>{x.moveTo(bus,c);x.lineTo(bx,c);x.moveTo(bx-4,c-3);x.lineTo(bx,c);x.lineTo(bx-4,c+3);x.moveTo(bx+bw,c);x.lineTo(rb,c)});
+ x.moveTo(rb,cs[0]);x.lineTo(rb,cs[3]);x.moveTo(rb,mid);x.lineTo(121,mid);x.moveTo(117,mid-3);x.lineTo(121,mid);x.lineTo(117,mid+3);x.stroke();x.lineWidth=1;
+ x.font="bold 11px Segoe UI,Arial";x.textAlign="center";for(let i=0;i<4;i++){const y=dy+i*(dh+dg);x.fillStyle="#00963f";x.fillRect(bx,y,bw,dh);x.fillStyle="#fff";x.fillText(FL[i+1],bx+bw/2,y+15)}
+ x.textAlign="left";
+ for(const i of [1,2,4,5]){x.strokeStyle=mut;x.lineWidth=1;x.strokeRect(CX[i]-38,110,76,130);x.fillStyle=ink;x.font="bold 11px Segoe UI,Arial";
+  const nm=ST[i].split(" ");x.fillText(nm[0],CX[i]-38,52);x.fillText(nm.slice(1).join(" "),CX[i]-38,64);
+  x.font="10px Segoe UI,Arial";x.fillStyle=Q[i]>12?"#e6007e":mut;x.fillText(TEXT.queue+" "+Q[i],CX[i]-38,254);x.fillStyle=mut;x.fillText(TEXT.cap+" "+(cap(i)),CX[i]+8,254)}
+ x.fillStyle=ink;x.font="10px Segoe UI,Arial";
+ [[TEXT.sub1,CX[1]-38,78],[TEXT.sub2,CX[2]-38,78],[TEXT.sub4,CX[4]-38,78],[TEXT.sub5,CX[5]-38,78]].forEach(a=>x.fillText(a[0],a[1],a[2]));
+ x.font="bold 11px Segoe UI,Arial";x.fillText(TEXT.transit,395,52);
+ LY.forEach((y,i)=>{x.strokeStyle=mut;x.globalAlpha=.35;x.beginPath();x.moveTo(395,y);x.lineTo(520,y);x.stroke();x.globalAlpha=1;x.fillStyle=ink;x.font="10px Segoe UI,Arial";x.fillText(TY[i],398,y-4)});
+ {const hp=TEXT.stagePort.split(" "),L0=PX-44;x.fillStyle=ink;x.font="bold 11px Segoe UI,Arial";x.fillText(hp[0],L0,52);x.fillText(hp.slice(1).join(" "),L0,64);x.font="10px Segoe UI,Arial";x.fillText(TEXT.subPort,L0,78);
+  PORTS.forEach((p,i)=>{const t0=PT[i];x.strokeStyle=mut;x.lineWidth=1;x.strokeRect(L0,t0,88,70);x.fillStyle=ink;x.font="bold 10px Segoe UI,Arial";x.fillText(p.n,L0+4,t0+11);x.font="9px Segoe UI,Arial";x.fillStyle=PQ[i]>6?"#e6007e":mut;x.fillText(TEXT.queue+" "+PQ[i]+"   "+TEXT.cap+" "+p.slots,L0+4,t0+23)})}
+ x.fillStyle="#0077c8";x.fillRect(880,130,64,100);x.fillStyle="#fff";x.font="bold 11px Segoe UI,Arial";x.fillText(TEXT.siteLine1,890,176);x.fillText(TEXT.siteLine2,903,192);
+ x.fillStyle=ink;x.font="11px Segoe UI,Arial";x.fillText(TEXT.deliveredCanvas+": "+st.del,880,250);
+ if(disrupt>0){x.fillStyle="#e6007e";x.font="bold 11px Segoe UI,Arial";x.fillText(TEXT.disruption,395,345);x.fillText(Math.ceil(disrupt)+" d",395,359)}
+ x.fillStyle=mut;x.font="10px Segoe UI,Arial";x.fillText(TEXT.canvasFooter,10,430);
+ for(const s of S){if(s.st===4&&!s.sub){if(s.q){x.fillStyle=CC[s.ty];x.fillRect(s.x-3,s.y-3,6,6)}else forkBox(s.x,s.y,CC[s.ty],.8)}else if(s.st===4)forkBox(s.x,s.y,CC[s.ty]);else if(s.st>3)truck(s.x,s.y,CC[s.ty]);else if(s.st===1)palletPin(s.x,s.y,CC[s.ty]);else if(s.st===2)globeCheck(s.x,s.y,CC[s.ty]);else if(s.st<3)box(s.x,s.y,CC[s.ty]);else if(s.ty<2)plane(s.x,s.y,CC[s.ty]);else if(s.ty<4)ship(s.x,s.y,CC[s.ty]);else{x.fillStyle=CC[s.ty];x.fillRect(s.x-5,s.y-3,10,6)}if(s.ex){x.strokeStyle="#e6007e";x.lineWidth=1.5;x.strokeRect(s.x-OW(s)/2,s.y-OH(s)/2,OW(s),OH(s));x.lineWidth=1}}}
+const LBL={reasons:[TEXT.r0,TEXT.r1,TEXT.r2,TEXT.r3,TEXT.r4,TEXT.r5,TEXT.r6],segs:[TEXT.sgPlanning,TEXT.sgCoordination,TEXT.sgPort,TEXT.sgCustoms,TEXT.sgDelivery,TEXT.sgQueue],alerts:TEXT.anAlerts,daysLost:TEXT.anDaysLost};
+function renderAn(){const A=g("an1"),B=g("an2");if(!st||!st.ar)return;const tot=st.al;
+ const ord=LBL.reasons.map((n,i)=>({n,c:st.ar[i].n,d:st.ar[i].d})).sort((a,b)=>b.c-a.c||b.d-a.d);
+ const mc=Math.max(1,...ord.map(o=>o.c)),md=Math.max(1,...ord.map(o=>o.d));
+ A.innerHTML=ord.map(o=>`<div class="ar"><div class="an-n">${o.n}</div><div class="av">${o.c} ${LBL.alerts}${tot?` (${Math.round(o.c/tot*100)}%)`:""}, ${o.d.toFixed(1)} ${LBL.daysLost}</div><div class="ab"><i style="width:${o.c/mc*100}%;background:#2a78d6"></i></div><div class="ab"><i style="width:${o.d/md*100}%;background:#eb6834"></i></div></div>`).join("");
+ const cols=["#2a78d6","#eb6834","#1baf7a","#8e5bd9","#eda100","#e87ba4"];
+ const rows=[0,1,2,3,4].map(t=>{const n=st.by[t].n,v=st.sg[t].map(x=>n?x/n:0);return{t,n,v,tot:v.reduce((a,b)=>a+b,0)}});
+ const mx=Math.max(1,...rows.map(r=>r.tot));
+ B.innerHTML=rows.map(r=>`<div class="sr"><span>${TY[r.t]}</span><div class="sb">${r.v.map((x,i)=>`<i style="width:${x/mx*100}%;background:${cols[i]}" title="${LBL.segs[i]}: ${x.toFixed(1)}"></i>`).join("")}</div><span class="sv">${r.n?r.tot.toFixed(1)+" d":"-"}</span></div>`).join("")+`<div class="sg">${LBL.segs.map((s,i)=>`<span><i style="background:${cols[i]}"></i>${s}</span>`).join("")}</div>`}
+function renderTables(){const A3=g("an3");if(!st||!st.ps)return;const d0=Math.max(day,.001);
+ A3.innerHTML=`<table class="rt"><tr><th>${TEXT.tPort}</th><th>${TEXT.tShips}</th><th>${TEXT.tTerm}</th><th>${TEXT.tQw}</th><th>${TEXT.tUtil}</th><th>${TEXT.tAlerts}</th></tr>`+PORTS.map((p,i)=>{const o=st.ps[i];return `<tr><td>${p.n}</td><td>${o.n}</td><td>${o.n?(o.term/o.n).toFixed(1):"-"}</td><td>${o.n?(o.qw/o.n).toFixed(1):"-"}</td><td>${Math.round(o.li/(p.slots*d0)*100)}%</td><td>${o.al}</td></tr>`}).join("")+`</table>`;
+}
+function kp(){renderAn();renderTables();const tgt=(()=>{let a=0,n=0;for(let t=0;t<5;t++){const c=Math.max(0,Math.floor(+g("n"+t).value||0));a+=c*(+g("s"+t).value||0);n+=c}return n?(a/n).toFixed(1):"-"})();g("dyb").textContent=TEXT.kDay+" "+Math.floor(day)+" / "+MD+"   |   "+TEXT.kDelivered+" "+st.del;const n=["",TEXT.bnPlanning,TEXT.bnCoordination,"",TEXT.bnCustoms,TEXT.bnDelivery];let b=1;for(const i of [1,2,4,5])if(Q[i]>Q[b])b=i;
+ g("kp").innerHTML=[[TEXT.kDay,Math.floor(day)+" / "+MD],[TEXT.kReleased,(total-sched.length)+" / "+total],[TEXT.kInFlight,S.length],[TEXT.kPOD,st.del],[TEXT.kAvg+" ("+TEXT.kTarget+" "+tgt+" d)",st.del?(st.sum/st.del).toFixed(1)+" d":"-",st.del&&st.sum/st.del>+tgt?"var(--m)":""],[TEXT.kOnTime,st.del?Math.round(st.ok/st.del*100)+"%":"-",st.del&&st.ok/st.del<.8?"var(--m)":""],[TEXT.kAlerts,st.al],[TEXT.kSpend,"$"+Math.round(st.spend/1000)+"k"],[TEXT.kBottleneck,Q[b]>4?n[b]+" ("+Q[b]+")":TEXT.kNone,Q[b]>12?"var(--m)":""]].map(k=>`<div class="k" style="--c:${k[2]||"var(--g)"}"><b>${k[1]}</b><span>${k[0]}</span></div>`).join("")}
+function hint(){x.fillStyle="#e6007e";x.font="bold 14px Segoe UI,Arial";x.fillText(TEXT.idleHint,330,414)}
+function checkDone(){if(!done&&total&&!sched.length&&!S.length){done=true;paused=true;g("pz").textContent=TEXT.btnResume;showSummary()}}
+let last=performance.now(),fr=0;
+function loop(n){const dt=Math.min(.1,(n-last)/1000);last=n;if(!paused){step(dt*(+g("sp").value));checkDone()}draw();if(idle)hint();if(fr++%8==0)kp();requestAnimationFrame(loop)}
+[["sp","vs",v=>speedLabel(v)],["pl","v1",v=>v],["co","v2",v=>v],["cu","v3",v=>v],["tr","v4",v=>v],["er","v5",v=>v]].forEach(([a,b,f])=>g(a).oninput=()=>g(b).textContent=f(g(a).value));
+[0.5,1,2,5,10,20].forEach((v,i)=>g("pr"+i).onclick=()=>{g("sp").value=v;g("sp").oninput()});
+g("st1").onclick=()=>{paused=true;g("pz").textContent=TEXT.btnResume;for(let i=0;i<10;i++)step(.1);checkDone()};
+g("pz").onclick=()=>{paused=!paused;g("pz").textContent=paused?TEXT.btnResume:TEXT.btnPause};
+g("ds").onclick=()=>disrupt=10;g("rs").onclick=reset;
+const upd=()=>g("tot").textContent=[0,1,2,3,4].reduce((a,t)=>a+Math.max(0,Math.floor(+g("n"+t).value||0)),0);
+for(let t=0;t<5;t++)g("n"+t).oninput=upd;
+if(typeof CONFIG!=="undefined"&&CONFIG.transitDays)CONFIG.transitDays.forEach((v,i)=>g("t"+i).value=v);
+if(typeof CONFIG!=="undefined"&&CONFIG.releasePattern)g("rp").value=CONFIG.releasePattern;
+if(typeof CONFIG!=="undefined"&&CONFIG.planningDaysByMode)CONFIG.planningDaysByMode.forEach((v,i)=>g("p"+i).value=v);
+if(typeof CONFIG!=="undefined"&&CONFIG.slaDays)CONFIG.slaDays.forEach((v,i)=>g("s"+i).value=v);
+if(typeof CONFIG!=="undefined"&&CONFIG.monthly)CONFIG.monthly.forEach((v,i)=>g("n"+i).value=v);
+document.querySelectorAll("[data-t]").forEach(e=>{e.textContent=TEXT[e.dataset.t]});g("li").href=TEXT.linkedinUrl;document.title=TEXT.title;
+g("sp").oninput();
+const pop=g("pop"),closePop=()=>{pop.style.display="none"};g("popOk").onclick=closePop;pop.onclick=e=>{if(e.target===pop)closePop()};document.addEventListener("keydown",e=>{if(e.key==="Escape")closePop()});
+upd();reset();idle=true;paused=true;g("pz").disabled=true;g("st1").disabled=true;requestAnimationFrame(loop);
+</script><!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e49f13dbbed34edd861a58d664ea73f9"}'></script><!-- End Cloudflare Web Analytics -->
+</body></html>
