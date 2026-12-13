@@ -23,6 +23,40 @@ button.a{background:var(--m)}button.c{background:var(--b)}button:disabled{opacit
 .k b{font-size:20px;display:block}.k span{font-size:11px;color:var(--mut)}
 .lg{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--mut);margin-top:8px}.lg i{display:inline-block;width:12px;height:8px;margin-right:4px;border-radius:2px}
 .note{font-size:12px;color:var(--mut)}.copy{max-width:1400px;margin:24px auto 0;padding:14px 16px calc(18px + env(safe-area-inset-bottom,0px));border-top:1px solid rgba(128,128,128,.3);text-align:center;font-size:12px;line-height:1.5;color:var(--mut)}.copy .li{display:table;margin-left:auto;margin-right:auto;margin-top:8px;color:#0a66c2;font-weight:600;text-decoration:none}.copy .li:hover{text-decoration:underline}.copy b{display:block;font-size:13px;margin-bottom:4px;color:inherit}
+.mod{padding:0;overflow:hidden}.mod>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:12px 14px}.mod>summary::-webkit-details-marker{display:none}.mod>summary:focus-visible{outline:3px solid var(--b);outline-offset:-3px;border-radius:14px}
+.mod .mi{flex:none;width:38px;height:38px;border-radius:10px;display:grid;place-items:center;color:#fff}.mod .mt{flex:1;min-width:0}.mod .mt b{display:block;font-size:15px}.mod .md{display:block;font-size:12px;color:var(--mut)}
+.mbadge{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.chev{color:var(--mut);transition:transform .2s;font-size:14px}.mod[open] .chev{transform:rotate(180deg)}.mod .mb{padding:0 14px 14px;border-top:1px solid var(--line)}
+.xb{display:inline-block;padding:2px 8px;border-radius:999px;background:var(--bg);font-size:11px;font-weight:700;color:var(--ink);border:1px solid var(--line);white-space:nowrap}.xb.m{background:var(--m);color:#fff;border-color:transparent}
+.xnote{margin-top:10px;font-size:12px;padding:8px 10px;border-radius:8px;background:var(--bg);border-left:4px solid var(--b)}
+.xbar{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin:8px 0}.xbar label{min-width:120px}
+.mod input[type=text],.mod input[type=date],.mod input[type=datetime-local],.mod input[type=number],.mod textarea{width:100%;padding:7px 8px;border-radius:8px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:14px}.mod select{padding:7px 8px;font-size:14px}.mod input:disabled,.mod select:disabled,.mod textarea:disabled{opacity:.7}
+.xf{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:8px 0}.xf .wide{grid-column:1/-1}.xf label{display:flex;flex-direction:column;gap:3px}
+.xt{width:100%;border-collapse:collapse;margin-top:6px}.xt th{color:var(--mut);font-weight:600;white-space:nowrap}.xt td,.xt th{padding:6px;font-size:12px;border-bottom:1px solid var(--line);vertical-align:top;text-align:left}
+.xr{cursor:pointer}.xr:hover,.xr.sel{background:var(--bg)}.xr.sel td:first-child{box-shadow:inset 3px 0 var(--b)}.xr:focus-visible{outline:2px solid var(--b)}
+.mut{color:var(--mut)}.sm{font-size:11px}.pill{display:inline-block;padding:1px 8px;border-radius:999px;font-size:11px;font-weight:700;color:#fff;background:var(--pc)}
+.xpanel{border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0;background:var(--card)}.xhead{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex-wrap:wrap}
+.xship{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;margin:10px 0;font-size:12px}.xship>div{background:var(--bg);border-radius:8px;padding:8px}.xship span.mut{display:block;font-size:11px}.xship b{display:block;font-size:14px}
+.wf{display:flex;flex-wrap:wrap;gap:4px;margin:8px 0}.wf span{padding:4px 9px;border-radius:999px;font-size:11px;background:var(--bg);color:var(--mut);border:1px solid var(--line)}.wf .dn{background:var(--g);color:#fff;border-color:transparent}.wf .nx{border-color:var(--b);color:var(--b);font-weight:700}
+.xmsg{border-radius:8px;padding:8px 10px;margin:8px 0;font-size:13px}.xmsg.err{background:rgba(230,0,126,.1);border-left:4px solid var(--m)}.xmsg.warn{background:rgba(237,161,0,.13);border-left:4px solid #eda100}.xmsg.ok{background:rgba(0,150,63,.1);border-left:4px solid var(--g)}.xmsg div+div{margin-top:4px}
+.chip{display:inline-block;min-width:18px;text-align:center;padding:1px 4px;border-radius:5px;font-size:11px;font-weight:700;color:#fff;margin:1px}.cA{background:#0077c8}.cP{background:#00963f}.cR{background:#e6007e}.cL{background:#6a4bc4}.cE{background:#55665b}
+.lgx{font-size:12px;color:var(--mut);display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;margin:6px 0}
+.xmx td:first-child,.xmx th:first-child{position:sticky;left:0;background:var(--card);min-width:170px;z-index:1}.xmx td{min-width:74px}
+tr.cu td{background:rgba(230,0,126,.07)}
+.xrisk{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px;margin:10px 0}.xrisk>div{background:var(--bg);border-radius:8px;padding:8px;font-size:13px}.xrisk span.mut{display:block;font-size:11px}.xrisk b{display:block;font-weight:600}
+.xctx{margin-top:10px;padding:10px;border-radius:10px;background:var(--bg)}.xgrid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px;font-size:13px;margin-top:6px}
+.xbear{margin-top:8px;padding:8px 10px;border-radius:8px;border-left:4px solid var(--g);background:var(--card);font-size:13px}.xbear.cu{border-left-color:var(--m)}.xbear label{display:flex;flex-direction:column;gap:3px}
+.xguide{margin-top:12px;padding:10px;border-radius:10px;background:var(--bg);font-size:13px}.xguide p{margin:6px 0}.xguide ul{margin:6px 0;padding-left:20px}
+.xsub{margin-top:10px}.xsub>summary{cursor:pointer;font-weight:700;font-size:13px;color:var(--b)}.xh3{font-size:14px;margin:14px 0 4px}
+.xdemo{border-color:var(--b)}.xdemo ol{margin:6px 0;padding-left:20px;font-size:13px}.xdemo li{margin-bottom:4px}.xlog{font-size:12px;margin:6px 0;padding-left:18px}.am{max-width:110px}
+.xtoast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:13px;z-index:60;box-shadow:0 6px 20px #0005;max-width:90vw}
+@media(max-width:600px){.mod>summary{gap:8px;padding:10px}.mod .mi{width:32px;height:32px}.mbadge{display:none}.mod .mb{padding:0 10px 12px}}
+#xmT td:nth-child(-n+2){white-space:nowrap}#xmK{grid-template-columns:repeat(auto-fit,minmax(104px,1fr))}.xcost td{vertical-align:middle}
+.mod button.pr{padding:9px 12px;background:#55665b}.xsub>summary{padding:8px 0}
+.mod div.mut,.mod p.mut{font-size:12px}
+#an3{overflow-x:auto}
+.xreset{width:100%;margin-top:8px;background:#55665b}
+.xmx{border:1px solid var(--line);border-collapse:separate;border-spacing:0;border-radius:8px}.xmx th,.xmx td{border-right:1px solid var(--line);border-bottom:1px solid var(--line)}.xmx tr>*:last-child{border-right:0}.xmx tr:last-child>td{border-bottom:0}.xmx th{background:var(--bg);color:var(--ink);font-weight:700;white-space:normal;vertical-align:bottom}.xmx th:first-child{background:var(--bg)}.xmx tr:nth-child(odd)>td{background:rgba(128,128,128,.04)}.xmx tr:nth-child(odd)>td:first-child{background:var(--card)}
+.xmx td:nth-child(2),.xmx td:nth-child(3){min-width:108px}.xmx td:nth-child(n+4):not(:last-child){white-space:nowrap}
 </style></head><body>
 <script>
 /* =====================================================================
@@ -34,11 +68,11 @@ const TEXT={
  title:"IFF Operations, Control Tower & Decision Simulation | Mohan Ekanathan",
  heading:"International Freight Forwarding – Operations, Control Tower & Decision Simulation",
  byline:"By Mohan Ekanathan",
- intro:"Door-to-door international freight forwarding into Oman and the client site (air, sea and road; courier, LCL, FCL and DG/bulk cargo), coordinated with the client's logistics team. Set the monthly shipment plan, then watch one month of orders flow through a typical IFF process: Shipping Order, Planning, Coordination, Transit, Destination Handling, Delivery, then Reporting.",
+ intro:"Door-to-door international freight forwarding into India (Tamil Nadu) and the client site (air, sea and road; courier, LCL, FCL and DG/bulk cargo), coordinated with the client's logistics team. Set the monthly shipment plan, then watch one month of orders flow through a typical IFF process: Shipping Order, Planning, Coordination, Transit, Destination Handling, Delivery, then Reporting.",
  planTitle:"Monthly shipment plan and transit time (editable)",
  colCargo:"Cargo type",
  colPlan:"Monthly shipment plan (editable)",
- colTransit:"Transit days to Oman by mode (editable)",
+ colTransit:"Transit days to Tamil Nadu by mode (editable)",
  cargo0:"Courier",
  cargo1:"Air",
  cargo2:"LCL",
@@ -151,7 +185,7 @@ const TEXT={
  ico7:"Truck",
  ico7s:"Delivery",
  flow1:"Shipping Orders",
- flow2:"Client Oman",
+ flow2:"Client India",
  flow3:"Coordinator",
  flow4:"Client Hub",
  flow5:"Field Base",
@@ -194,6 +228,11 @@ const TEXT={
  alFast:"Fastest",
  alRR:"Round robin",
  sumShip:"Shipments",
+ btnReset:"Reset",
+ xmExTitle:"Exception Management",
+ xmExDesc:"Operational control: detect, classify, assign, recover, escalate and close freight exceptions, and see their effect on ETA, cost and SLA.",
+ xmIcTitle:"Incoterms & Responsibility Matrix",
+ xmIcDesc:"Commercial control: who arranges, pays, bears risk and is obliged for each step under Incoterms 2020, with cost allocation and guidance.",
 };
 </script>
 
@@ -211,13 +250,14 @@ const TEXT={
 <tr><td data-t="cargo4"></td><td><input type="number" id="n4" min="0" value="2"></td><td><input type="number" id="p4" min="0.1" step="0.1" value="5"></td><td><input type="number" id="t4" min="0.5" step="0.5" value="35"></td><td><input type="number" id="s4" min="1" step="1" value="55"></td></tr>
 <tr><td><b data-t="total"></b></td><td><b id="tot">106</b></td><td></td><td></td><td></td></tr></table>
 <div class="ctl" style="margin-top:12px"><div><label data-t="lblRelease"></label><select id="rp"><option value="random" data-t="relRandom"></option><option value="even" data-t="relEven"></option><option value="weekly" data-t="relWeekly"></option><option value="single" data-t="relSingle"></option></select></div>
-<div style="display:flex;align-items:end"><button id="rs" style="width:100%" data-t="btnStart"></button></div></div></div>
+<div style="display:flex;align-items:end"><button id="rs" style="width:100%" data-t="btnStart"></button></div></div>
+<button id="xrReset" class="xreset" data-t="btnReset"></button></div>
 <div class="card"><b data-t="ctlTitle"></b>
 <div class="ctl" style="margin-top:8px">
-<div><label><span data-t="lblPlanners"></span>: <span id="v1">1</span></label><input type="range" id="pl" min="1" max="4" value="1"></div>
-<div><label><span data-t="lblCoord"></span>: <span id="v2">1</span></label><input type="range" id="co" min="1" max="4" value="1"></div>
-<div><label><span data-t="lblCustoms"></span>: <span id="v3">1</span></label><input type="range" id="cu" min="1" max="4" value="1"></div>
-<div><label><span data-t="lblTrucks"></span>: <span id="v4">1</span></label><input type="range" id="tr" min="1" max="12" value="1"></div>
+<div><label><span data-t="lblPlanners"></span>: <span id="v1">3</span></label><input type="range" id="pl" min="1" max="4" value="3"></div>
+<div><label><span data-t="lblCoord"></span>: <span id="v2">3</span></label><input type="range" id="co" min="1" max="4" value="3"></div>
+<div><label><span data-t="lblCustoms"></span>: <span id="v3">2</span></label><input type="range" id="cu" min="1" max="4" value="2"></div>
+<div><label><span data-t="lblTrucks"></span>: <span id="v4">6</span></label><input type="range" id="tr" min="1" max="12" value="6"></div>
 <div><label><span data-t="lblErr"></span>: <span id="v5">10</span>%</label><input type="range" id="er" min="0" max="40" value="10"></div>
 <div><label data-t="lblPolicy"></label><select id="pol"><option value="acc" data-t="polAccept"></option><option value="exp" data-t="polExpedite"></option></select></div>
 <div><label data-t="lblAlloc"></label><select id="al"><option value="score" data-t="alBest"></option><option value="cheap" data-t="alCheap"></option><option value="fast" data-t="alFast"></option><option value="rr" data-t="alRR"></option></select></div>
@@ -242,6 +282,9 @@ const TEXT={
 </defs></svg><div><svg width="44" height="44" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><use href="#a1"/></svg><b data-t="ico1"></b><span data-t="ico1s"></span></div><div><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#a2"/></svg><b data-t="ico2"></b><span data-t="ico2s"></span></div><div><svg width="44" height="44" viewBox="0 0 20 20"><use href="#a3"/></svg><b data-t="ico3"></b><span data-t="ico3s"></span></div><div><svg width="44" height="44" viewBox="0 0 20 20"><use href="#a4"/></svg><b data-t="ico4"></b><span data-t="ico4s"></span></div><div><svg width="44" height="44" viewBox="0 0 20 20"><use href="#a5"/></svg><b data-t="ico5"></b><span data-t="ico5s"></span></div><div><svg width="44" height="44" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><use href="#a6"/></svg><b data-t="ico6"></b><span data-t="ico6s"></span></div><div><svg width="44" height="44" viewBox="0 0 20 20"><use href="#a7"/></svg><b data-t="ico7"></b><span data-t="ico7s"></span></div></div>
 <div class="lg"><span><i style="background:#f2b600"></i><span data-t="cargo0"></span></span><span><i style="background:#7b2fbe"></i><span data-t="cargo1"></span></span><span><i style="background:#00963f"></i><span data-t="legendSea"></span></span><span><i style="background:#0077c8"></i><span data-t="cargo4"></span></span><span data-t="legendAlert"></span></div></div>
 <div class="card" id="sumc" style="display:none"></div>
+<details class="card mod" id="xmEx"><summary><span class="mi" style="background:var(--m)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4"/><path d="M12 17h.01"/></svg></span><span class="mt"><b data-t="xmExTitle"></b><span class="md" data-t="xmExDesc"></span></span><span id="xmExBadge" class="mbadge"></span><span class="chev" aria-hidden="true">▼</span></summary><div class="mb" id="xmExB"></div></details>
+<details class="card mod" id="xmIc"><summary><span class="mi" style="background:var(--b)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h14"/><path d="M14 4l4 4-4 4"/><path d="M20 16H6"/><path d="M10 12l-4 4 4 4"/></svg></span><span class="mt"><b data-t="xmIcTitle"></b><span class="md" data-t="xmIcDesc"></span></span><span class="chev" aria-hidden="true">▼</span></summary><div class="mb" id="xmIcB"></div></details>
+
 <div class="card"><b data-t="anCardTitle"></b><div class="an"><div><h3 data-t="anAlertTitle"></h3><p class="ansub" data-t="anAlertSub"></p><div id="an1"></div></div><div><h3 data-t="anDaysTitle"></h3><p class="ansub" data-t="anDaysSub"></p><div id="an2"></div></div></div><div style="margin-top:22px"><h3 data-t="anPortsTitle"></h3><p class="ansub" data-t="anPortsSub"></p><div id="an3"></div></div></div>
 <div class="card"><b data-t="reportTitle"></b><div class="kpis" id="kp" style="margin-top:8px"></div></div>
 <p class="note" data-t="footNote"></p>
@@ -260,13 +303,13 @@ const CONFIG={
  cost:[600,1900,900,1400,2400],        // average USD per shipment
  transitDays:[7,5,50,35,35],
  slaDays:[12,12,60,60,55],            // SLA target days (order to POD) per mode: Courier, Air, LCL, FCL, DG/bulk (also editable on the page)
-          // transit days to Oman per mode: Courier, Air, LCL, FCL, DG/bulk (also editable on the page)
+          // transit days to Tamil Nadu per mode: Courier, Air, LCL, FCL, DG/bulk (also editable on the page)
  planningDaysByMode:[0.55,3,3,4,5],   // planning days per mode: Courier, Air, LCL, FCL, DG/bulk (also editable on the page)
  coordinationDays:[1,2],               // documents, collection, regulatory checks
  delayProb:{fast:.08,sea:.22}, maxDelayDays:{fast:2,sea:6},
  expediteCostUplift:1.3,
  customsBaseDays:1,                    // customs clearance base days per shipment (before the agent's time factor)
- ports:[{n:"Sohar",air:0,share:.60,slots:6,dmin:1,dmax:3,cc:.08,cmin:2,cmax:5,road:2.5},{n:"Salalah",air:0,share:.25,slots:4,dmin:1,dmax:3,cc:.06,cmin:2,cmax:5,road:3},{n:"Duqm",air:0,share:.15,slots:3,dmin:1,dmax:2,cc:.04,cmin:1,cmax:4,road:2},{n:"Muscat Airport",air:1,share:1,slots:5,dmin:.5,dmax:1.5,cc:.05,cmin:1,cmax:2,road:1.5}],  // share = share of sea cargo; slots = shipments at once; cc = congestion chance; road = days to client site
+ ports:[{n:"Chennai Port",air:0,share:.60,slots:6,dmin:1,dmax:3,cc:.08,cmin:2,cmax:5,road:2.5},{n:"Kamarajar Port",air:0,share:.25,slots:4,dmin:1,dmax:3,cc:.06,cmin:2,cmax:5,road:3},{n:"V.O.C. Port",air:0,share:.15,slots:3,dmin:1,dmax:2,cc:.04,cmin:1,cmax:4,road:2},{n:"Chennai Airport",air:1,share:1,slots:5,dmin:.5,dmax:1.5,cc:.05,cmin:1,cmax:2,road:1.5}],  // share = share of sea cargo; slots = shipments at once; cc = congestion chance; road = days to client site
  forwarders:[
   {id:"FF-01",c:[1, 1, 0, 0],cap:8,tf:1.00,df:1.00,er:0.10,ri:100},
   {id:"FF-02",c:[1, 1, 1, 0],cap:10,tf:0.97,df:0.80,er:0.08,ri:105},
@@ -279,7 +322,7 @@ const CONFIG={
   {id:"FF-09",c:[1, 1, 0, 1],cap:9,tf:1.00,df:1.00,er:0.10,ri:103},
   {id:"FF-10",c:[1, 1, 1, 1],cap:12,tf:1.03,df:1.10,er:0.12,ri:110}],  // c = serves [LCL,FCL,DG/Bulk,Air]; cap = shipments at once; tf = transit factor; df = delay chance factor; er = document error rate; ri = rate index
  couriers:[{id:"C1",cap:20,tf:.98,df:.9,er:.08,ri:105},{id:"C2",cap:16,tf:1.02,df:1.1,er:.12,ri:95}],
- customs:[{id:"CA1",tf:1.00,q:.05,p:[1,1,0,1],share:.55},{id:"CA2",tf:.95,q:.07,p:[1,0,1,1],share:.45}],  // p = clears at [Sohar,Salalah,Duqm,Muscat Airport]; q = query or hold chance
+ customs:[{id:"CA1",tf:1.00,q:.05,p:[1,1,0,1],share:.55},{id:"CA2",tf:.95,q:.07,p:[1,0,1,1],share:.45}],  // p = clears at [Chennai Port, Kamarajar Port (Ennore), V.O.C. Port (Thoothukudi), Chennai Airport]; q = query or hold chance
  score:{ontime:.5,cost:.3,speed:.2},   // weights for the Best score allocation rule
  events:{rerouteProb:.05,rerouteDays:[5,10],rolloverProb:[.03,.05,.06,.06,.06],rolloverDays:[[1,2],[1,3],[3,7],[3,7],[3,7]]}  // Red Sea / Hormuz rerouting chance and days (sea only); rollover chance and days per cargo type
 };
@@ -453,5 +496,586 @@ document.querySelectorAll("[data-t]").forEach(e=>{e.textContent=TEXT[e.dataset.t
 g("sp").oninput();
 const pop=g("pop"),closePop=()=>{pop.style.display="none"};g("popOk").onclick=closePop;pop.onclick=e=>{if(e.target===pop)closePop()};document.addEventListener("keydown",e=>{if(e.key==="Escape")closePop()});
 upd();reset();idle=true;paused=true;g("pz").disabled=true;g("st1").disabled=true;requestAnimationFrame(loop);
+</script>
+<script>
+/* =====================================================================
+   ENHANCEMENT MODULES (v2): Exception Management + Incoterms & Responsibility
+   Added on top of the original simulator. The original engine is not edited:
+   these modules only wrap reset/spawn/raise/step and never call Math.random,
+   so the original simulation results stay identical.
+   ALL DATA IN THESE MODULES IS SIMULATED OR FICTITIOUS DEMONSTRATION DATA.
+   ===================================================================== */
+const XM=(()=>{
+const $=id=>document.getElementById(id);
+const esc=v=>String(v==null?"":v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const DAY=864e5;
+const BASE=(()=>{const d=new Date();d.setDate(1);d.setHours(8,0,0,0);return d.getTime()})();
+const simDate=dd=>BASE+dd*DAY;
+const fD=t=>{if(t==null||isNaN(t))return"-";const d=new Date(t);return d.toLocaleDateString("en-GB",{day:"2-digit",month:"short",year:"numeric"})};
+const fDT=t=>{if(t==null||isNaN(t))return"-";const d=new Date(t);return fD(t)+" "+String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0")};
+const usd=n=>"$"+Math.round(+n||0).toLocaleString("en-US");
+const toDateIn=t=>{if(t==null||isNaN(t))return"";const d=new Date(t);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const toDTIn=t=>{if(t==null||isNaN(t))return"";const d=new Date(t);return toDateIn(t)+"T"+String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0")};
+const fromIn=v=>{if(!v)return null;const t=new Date(v.length<=10?v+"T12:00":v).getTime();return isNaN(t)?null:t};
+
+/* ---------------- Incoterms 2020 rules ---------------- */
+const MODES=["Sea FCL","Sea LCL","Sea bulk / breakbulk","Air","Courier","Road","Multimodal"];
+const SEA_MODES=["Sea FCL","Sea LCL","Sea bulk / breakbulk"],CONT_MODES=["Sea FCL","Sea LCL"];
+const PT={SP:"Seller's premises",OT:"Origin port / terminal",DT:"Destination port / terminal",BP:"Buyer's premises / site"};
+const TERMS={
+ EXW:{g:"E",n:"Ex Works",sea:0,pt:["SP"],
+  d:"The seller makes the goods available at its premises (or another named place), not loaded and not cleared for export. The buyer bears all costs and risks from that point.",
+  np:"Name the exact address of the seller's premises or pick-up point.",
+  dl:{SP:"Goods placed at the buyer's disposal at the named place, not loaded on any collecting vehicle."}},
+ FCA:{g:"F",n:"Free Carrier",sea:0,pt:["SP","OT"],
+  d:"The seller delivers the goods, cleared for export, to the carrier or person nominated by the buyer at the named place. ICC's recommended choice for containerised cargo instead of FOB.",
+  np:"Name the precise point: the seller's premises (the seller loads) or another place such as a terminal or forwarder's warehouse (the seller delivers on its own vehicle, ready for unloading).",
+  dl:{SP:"Loaded on the means of transport provided by the buyer at the seller's premises.",OT:"On the seller's means of transport at the named place, ready for unloading, at the disposal of the buyer's carrier."}},
+ FAS:{g:"F",n:"Free Alongside Ship",sea:1,pt:["OT"],
+  d:"The seller delivers when the goods are placed alongside the vessel nominated by the buyer at the named port of shipment. Used mainly for bulk and breakbulk cargo.",
+  np:"Name the port of shipment (and berth or loading point if known).",
+  dl:{OT:"Alongside the buyer's nominated vessel (on the quay or a barge) at the named port of shipment."}},
+ FOB:{g:"F",n:"Free On Board",sea:1,pt:["OT"],
+  d:"The seller delivers the goods on board the vessel nominated by the buyer at the named port of shipment, cleared for export.",
+  np:"Name the port of shipment.",
+  dl:{OT:"On board the vessel nominated by the buyer at the named port of shipment."}},
+ CFR:{g:"C",n:"Cost and Freight",sea:1,pt:["DT"],
+  d:"The seller delivers on board the vessel at the port of shipment and pays freight to the named port of destination. Risk passes at origin even though the seller pays freight to destination.",
+  np:"Name the port of destination (and preferably the agreed port of shipment).",
+  dl:{DT:"On board the vessel at the port of shipment; freight paid by the seller to the named destination port."}},
+ CIF:{g:"C",n:"Cost, Insurance and Freight",sea:1,pt:["DT"],ins:"ICC (C)",
+  d:"As CFR, plus the seller must buy cargo insurance for the buyer's benefit, minimum Institute Cargo Clauses (C), 110% of contract value.",
+  np:"Name the port of destination (and preferably the agreed port of shipment).",
+  dl:{DT:"On board the vessel at the port of shipment; freight and minimum insurance paid by the seller to the named destination port."}},
+ CPT:{g:"C",n:"Carriage Paid To",sea:0,pt:["DT","BP"],
+  d:"The seller hands the goods to the first carrier it has contracted and pays carriage to the named place of destination. Risk passes on handover to the first carrier.",
+  np:"Name the place of destination (and preferably the place of delivery to the first carrier).",
+  dl:{DT:"Handed over to the first carrier contracted by the seller, in the origin country.",BP:"Handed over to the first carrier contracted by the seller, in the origin country."}},
+ CIP:{g:"C",n:"Carriage and Insurance Paid To",sea:0,pt:["DT","BP"],ins:"ICC (A)",
+  d:"As CPT, plus the seller must buy cargo insurance for the buyer's benefit, minimum Institute Cargo Clauses (A) (all risks), 110% of contract value.",
+  np:"Name the place of destination (and preferably the place of delivery to the first carrier).",
+  dl:{DT:"Handed over to the first carrier contracted by the seller, in the origin country.",BP:"Handed over to the first carrier contracted by the seller, in the origin country."}},
+ DAP:{g:"D",n:"Delivered At Place",sea:0,pt:["DT","BP"],
+  d:"The seller delivers when the goods are at the buyer's disposal on the arriving means of transport, ready for unloading, at the named place. The buyer clears import and pays duties and taxes.",
+  np:"Name the exact place of destination (terminal, warehouse or site address).",
+  dl:{DT:"On the arriving vessel or vehicle at the named destination terminal, ready for unloading.",BP:"On the arriving vehicle at the buyer's named premises, ready for unloading."}},
+ DPU:{g:"D",n:"Delivered at Place Unloaded",sea:0,pt:["DT","BP"],
+  d:"The seller delivers once the goods are unloaded at the named place of destination. The only Incoterm where the seller must unload at destination.",
+  np:"Name the exact place of destination where unloading is possible.",
+  dl:{DT:"Unloaded from the arriving means of transport at the named destination terminal.",BP:"Unloaded from the arriving vehicle at the buyer's named premises."}},
+ DDP:{g:"D",n:"Delivered Duty Paid",sea:0,pt:["DT","BP"],
+  d:"The seller delivers at the named place, ready for unloading, cleared for import with duties and taxes paid. Maximum obligation for the seller, who must act as the importer.",
+  np:"Name the exact place of destination.",
+  dl:{DT:"On the arriving means of transport at the named destination terminal, ready for unloading, cleared for import.",BP:"On the arriving vehicle at the buyer's named premises, ready for unloading, cleared for import."}}
+};
+const TERM_ORDER=["EXW","FCA","CPT","CIP","DAP","DPU","DDP","FAS","FOB","CFR","CIF"];
+/* activities: pos = physical position along the chain (used for risk); null = financial, no cargo risk */
+const ACTS=[
+ {k:"pack",n:"Export packing",pos:0,ex:[]},
+ {k:"collect",n:"Cargo collection (loading at origin)",pos:1,ex:["TC"]},
+ {k:"otrans",n:"Origin transport (pre-carriage)",pos:2,ex:["TC","FF"]},
+ {k:"expclr",n:"Export customs clearance",pos:1.5,ex:["CB","FF"]},
+ {k:"othc",n:"Origin terminal handling",pos:4,ex:["CA","FF"]},
+ {k:"main",n:"Main international freight",pos:5,ex:["CA","FF"]},
+ {k:"transit",n:"Transit arrangements & transit clearance",pos:6,ex:["CA","CB","FF"]},
+ {k:"ins",n:"Cargo insurance",pos:null,ex:["IN","FF"]},
+ {k:"impclr",n:"Import customs clearance",pos:8,ex:["CB","FF"]},
+ {k:"duty",n:"Import duties and VAT",pos:null,ex:["CB"]},
+ {k:"dthc",n:"Destination terminal handling",pos:7,ex:["CA","FF"]},
+ {k:"dtrans",n:"Destination transport (on-carriage)",pos:9,ex:["TC","FF"]},
+ {k:"final",n:"Final delivery",pos:10,ex:["TC"]},
+ {k:"unload",n:"Unloading at final destination",pos:11,ex:["TC"]}
+];
+const AI=Object.fromEntries(ACTS.map((a,i)=>[a.k,i]));
+const PROV={FF:"Freight forwarder",CA:"Carrier / terminal",CB:"Customs broker",TC:"Transport contractor",IN:"Insurer"};
+const PARTY={S:"Seller",B:"Buyer",SB:"Split (seller / buyer)",opt:"Not required"};
+/* risk point: the buyer bears cargo risk for any activity with pos > rp */
+function riskPoint(t,pt){switch(t){
+ case"EXW":return 0;case"FCA":return pt==="SP"?1:2;case"FAS":return 3.5;case"FOB":case"CFR":case"CIF":return 4;
+ case"CPT":case"CIP":return 3.5;case"DAP":case"DDP":return pt==="BP"?10:6;case"DPU":return pt==="BP"?11:7}return 0}
+/* who pays (and, unless noted, arranges) each activity under the Incoterm */
+function payer(t,pt,k){const G=TERMS[t].g,C=G==="C",D=G==="D",EF=G==="E"||G==="F";switch(k){
+ case"pack":return"S";
+ case"collect":return t==="EXW"?"B":"S";
+ case"otrans":return t==="EXW"||(t==="FCA"&&pt==="SP")?"B":"S";
+ case"expclr":return t==="EXW"?"B":"S";
+ case"othc":return t==="EXW"||t==="FCA"?"B":t==="FAS"?"SB":"S";
+ case"main":return EF?"B":"S";
+ case"transit":return D?"S":"B";
+ case"ins":return t==="CIF"||t==="CIP"?"S":"opt";
+ case"dthc":return EF||C?"B":t==="DPU"?"S":pt==="BP"?"S":"B";
+ case"impclr":case"duty":return t==="DDP"?"S":"B";
+ case"dtrans":case"final":return EF||t==="CFR"||t==="CIF"?"B":pt==="BP"?"S":"B";
+ case"unload":return t==="DPU"&&pt==="BP"?"S":"B"}return"B"}
+function actNote(t,pt,k){const G=TERMS[t].g;
+ if(k==="othc"&&t==="FAS")return"Seller pays to bring the goods alongside; buyer pays loading on board.";
+ if(k==="othc"&&t==="FCA")return"After delivery at the named place; check the sales contract for terminal charges.";
+ if(k==="dthc"&&(G==="C"||(t!=="DPU"&&pt==="DT")))return"Seller pays only if these charges are included in its contract of carriage.";
+ if(k==="otrans"&&(t==="CPT"||t==="CIP"))return"If the first carrier collects at the seller's premises, risk passes at collection.";
+ if(k==="ins"&&!TERMS[t].ins)return"Not required by this Incoterm. The party bearing risk in transit may choose to insure.";
+ if(k==="ins")return"Seller must insure for the buyer's benefit, minimum "+TERMS[t].ins+", 110% of contract value.";
+ if(k==="expclr"&&t==="EXW")return"Buyer arranges, but may be unable to act as exporter in the seller's country: consider FCA.";
+ if(k==="transit")return"Transhipment is part of the main carriage contract; this row covers transit customs formalities.";
+ if(k==="duty")return"Paid by the Importer of Record (IOR) to destination customs.";
+ return""}
+/* full matrix for a shipment's commercial terms */
+function matrix(c){const t=c.term,pt=c.pt,rp=riskPoint(t,pt);
+ const mainRisk=5>rp?"B":"S";
+ return ACTS.map((a,i)=>{let p=payer(t,pt,a.k);let custom=false;
+  if(a.k==="main"&&c.fp&&c.fp!==p){p=c.fp;custom=true}
+  const ar=p==="opt"?"-":p;
+  let risk=a.pos==null?(a.k==="ins"?mainRisk:null):(a.pos>rp?"B":"S");
+  let legal=ar==="-"?null:ar;
+  if(a.k==="duty"||a.k==="impclr")legal=c.ior||legal;
+  if(a.k==="expclr")legal=c.eor||legal;
+  const onb=ar==="SB"?"seller / buyer":ar==="S"?"seller":ar==="B"?"buyer":(risk==="S"?"seller":"buyer");
+  return{a,i,pay:p,arr:ar,risk,legal,ex:a.ex.map(k=>({k,n:PROV[k],for:onb})),note:actNote(t,pt,a.k),custom}})}
+function partyName(c,p){return p==="S"?(c.seller||"Seller"):p==="B"?(c.buyer||"Buyer"):p==="SB"?"Seller / buyer (split)":"-"}
+function summary(c){const T=TERMS[c.term],m=matrix(c),get=k=>m[AI[k]];
+ return{deliv:(T.dl[c.pt]||"")+(c.place?" Named place: "+c.place+".":""),
+  risk:(T.g==="C"?"At origin, when "+(c.term==="CPT"||c.term==="CIP"?"the goods are handed to the first carrier":"the goods are on board the vessel")+". The seller still pays carriage to destination.":
+   T.g==="D"?"At destination, "+(c.term==="DPU"?"once the goods are unloaded at the named place.":"when the goods are on the arriving means of transport at the named place, ready for unloading."):
+   "At the delivery point above ("+(c.term==="EXW"?"before loading":c.term==="FAS"?"alongside the vessel":c.term==="FOB"?"on board the vessel":c.pt==="SP"?"once loaded at the seller's premises":"on arrival at the named place, ready for unloading")+")."),
+  mainArr:partyName(c,get("main").arr),freight:partyName(c,get("main").pay)+(get("main").custom?" (customised: differs from the Incoterm default)":""),
+  exp:partyName(c,get("expclr").arr),imp:partyName(c,get("impclr").arr),duty:partyName(c,c.ior||get("duty").pay)+" as Importer of Record",
+  ins:T.ins?"Yes: seller must insure, minimum "+T.ins+", 110% of contract value.":"No: not required by "+c.term+". The party at risk in transit may insure voluntarily."}}
+/* validation: errors block saving; warnings explain common mistakes */
+function validate(c){const E=[],W=[],T=TERMS[c.term];
+ if(!T){E.push("Select an Incoterm.");return{E,W}}
+ if(!c.place||c.place.trim().length<3)E.push("Enter the named place or port (at least 3 characters). Incoterms always need a precise named place.");
+ if(!c.oc||!c.dc)E.push("Enter both the origin and destination countries.");
+ if(!c.seller||!c.seller.trim())E.push("Enter the seller.");if(!c.buyer||!c.buyer.trim())E.push("Enter the buyer.");
+ if(!MODES.includes(c.mode))E.push("Select the shipment mode.");
+ if(T.sea&&!SEA_MODES.includes(c.mode))E.push(c.term+" is for sea and inland waterway transport only. For "+c.mode+" use "+({FAS:"FCA",FOB:"FCA",CFR:"CPT",CIF:"CIP"}[c.term])+" instead.");
+ if(!T.pt.includes(c.pt))E.push("For "+c.term+" the named place must be: "+T.pt.map(p=>PT[p]).join(" or ")+".");
+ if(T.sea&&CONT_MODES.includes(c.mode))W.push("Containerised cargo is normally handed to the carrier at a terminal before loading, so under "+c.term+" the seller keeps risk while it has no control of the goods. ICC recommends "+({FAS:"FCA",FOB:"FCA",CFR:"CPT",CIF:"CIP"}[c.term])+" for containers.");
+ if(c.term==="EXW")W.push("Under EXW the buyer must handle export clearance in the seller's country, which it often cannot do legally. FCA is usually the better choice.");
+ if(c.term==="DDP")W.push("DDP is not DAP with duties added: the seller must legally import into "+(c.dc||"the destination country")+", pay duties and VAT, and may need local registration.");
+ if(c.term==="DAP")W.push("DAP is not DDP: the buyer clears import and pays duties and VAT. Customs delays at destination fall under the buyer's import-clearance obligation.");
+ if(c.term==="DPU")W.push("Under DPU the seller must be able to unload safely at the named place. If not, use DAP.");
+ if(c.term==="CIF")W.push("CIF only requires minimum cover, ICC (C). Agree higher cover in the contract if the buyer needs it.");
+ if(c.term==="CIP")W.push("Incoterms 2020 raised CIP cover to ICC (A). Do not assume CIF and CIP insurance are the same.");
+ if(T.g==="C")W.push("C terms have two critical points: risk passes at origin, but the seller pays carriage to destination.");
+ const dfp=payer(c.term,c.pt,"main");if(c.fp&&c.fp!==dfp)W.push("Freight payer differs from the "+c.term+" default ("+PARTY[dfp]+"). Recorded as a customised commercial agreement.");
+ const dior=payer(c.term,c.pt,"duty");if(c.ior&&c.ior!==dior){if(c.term==="DDP")E.push("Under DDP the seller must act as Importer of Record. Choose DAP if the buyer will import.");else W.push("Seller as Importer of Record is unusual outside DDP. Confirm the seller is registered to import in "+(c.dc||"the destination country")+".")}
+ if(c.oc&&c.dc&&c.oc.trim().toLowerCase()===c.dc.trim().toLowerCase())W.push("Origin and destination countries are the same: export and import clearance may not apply.");
+ if(!(+c.value>=0)||+c.value>1e9)E.push("Cargo value must be a number between 0 and 1,000,000,000.");
+ return{E,W}}
+/* indicative cost lines: components are [activity, weight] */
+const COSTL=[
+ {k:"orig",n:"Origin charges",comp:[["pack",.15],["collect",.15],["otrans",.4],["othc",.3]]},
+ {k:"exp",n:"Export clearance",comp:[["expclr",1]]},
+ {k:"frt",n:"Main freight",comp:[["main",1]]},
+ {k:"ins",n:"Insurance",comp:[["ins",1]]},
+ {k:"dest",n:"Destination charges",comp:[["dthc",1]]},
+ {k:"imp",n:"Import clearance",comp:[["impclr",1]]},
+ {k:"duty",n:"Duties and taxes",comp:[["duty",1]]},
+ {k:"last",n:"Final-mile delivery",comp:[["dtrans",.6],["final",.4]]},
+ {k:"unl",n:"Unloading",comp:[["unload",1]]}];
+function defAmounts(mode,value){const v=+value||0,air=mode==="Air"||mode==="Courier";
+ const base={"Sea FCL":[650,120,2400,320,150,220],"Sea LCL":[300,100,650,180,120,160],"Sea bulk / breakbulk":[1800,150,9000,900,250,900],"Air":[250,90,1800,140,110,150],"Courier":[0,40,350,0,40,60],"Road":[200,100,1500,0,100,200],"Multimodal":[500,120,2600,250,140,250]}[mode]||[500,100,2000,200,120,200];
+ return{orig:base[0],exp:base[1],frt:base[2],ins:Math.round(v*1.1*(air?.002:.003)),dest:base[3],imp:base[4],duty:Math.round(v*.28),last:base[5],unl:mode==="Courier"?0:120}}
+function costAlloc(c){const m=matrix(c),amt=Object.assign(defAmounts(c.mode,c.value),c.amt||{}),ov=c.ov||{},rows=[];let S=0,B=0,custom=false;
+ for(const L of COSTL){const a=+amt[L.k]||0;let s=0,b=0;const parts=[];
+  for(const[k,w]of L.comp){const r=m[AI[k]];let p=r.pay;if(p==="opt")p=r.risk||"B";parts.push(p);const v=a*w/L.comp.reduce((x,y)=>x+y[1],0);if(p==="S")s+=v;else if(p==="B")b+=v;else{s+=v/2;b+=v/2}}
+  const uniq=[...new Set(parts)],def=uniq.length===1?uniq[0]:"MIX";
+  const o=ov[L.k];if(o&&o!=="def"){custom=true;if(o==="S"){s=a;b=0}else if(o==="B"){b=a;s=0}else{s=a/2;b=a/2}}
+  const optional=L.k==="ins"&&!TERMS[c.term].ins;
+  rows.push({L,a,s,b,def,ov:o||"def",optional});S+=s;B+=b}
+ return{rows,S,B,custom}}
+/* reference table for all 11 terms (used in the guidance tab and in tests) */
+function reference(){return TERM_ORDER.map(t=>{const T=TERMS[t],pt=T.pt[0],c={term:t,pt};return{t,n:T.n,mode:T.sea?"Sea / inland waterway only":"Any mode",
+ deliv:T.dl[pt],risk:T.g==="D"?"Destination":"Origin",main:PARTY[payer(t,pt,"main")],exp:PARTY[payer(t,pt,"expclr")],imp:PARTY[payer(t,pt,"impclr")],duty:PARTY[payer(t,pt,"duty")],
+ ins:T.ins?"Seller, min "+T.ins:"Not required",unload:PARTY[payer(t,t==="DPU"?"BP":pt,"unload")]}})}
+
+/* ---------------- Exception categories ---------------- */
+/* stage: where the consequence lands in the simulator; act: activity used for commercial responsibility */
+const CATS=[
+ {k:"booking",n:"Carrier booking rejection",stage:"plan",days:2,cost:0,act:"main",stake:"Carrier",modes:"any",eff:"Departure slips while the booking is placed with the same or another carrier."},
+ {k:"rollover",n:"Vessel rollover",stage:"transit",days:5,cost:0,act:"main",stake:"Carrier",modes:"sea",eff:"Cargo moves to a later vessel, so the ETA is revised."},
+ {k:"flight",n:"Flight cancellation",stage:"transit",days:2,cost:250,act:"main",stake:"Carrier (airline)",modes:"air",eff:"Triggers alternative routing on the next available flight, often at extra cost."},
+ {k:"congest",n:"Port congestion",stage:"port",days:3,cost:0,act:"dthc",stake:"Port terminal",modes:"sea",eff:"Discharge and gate-out slow down, putting delivery commitments at risk."},
+ {k:"customs",n:"Customs hold or inspection",stage:"customs",days:3,cost:300,act:"impclr",stake:"Customs authority",modes:"any",eff:"Clearance time increases; inspection and storage costs accrue."},
+ {k:"docs",n:"Missing or incorrect shipping documents",stage:"customs",days:2,cost:100,act:"impclr",stake:"Seller (shipper)",modes:"any",eff:"Clearance is delayed until corrected documents arrive."},
+ {k:"dg",n:"DG compliance issue",stage:"coord",days:3,cost:200,act:"main",stake:"Seller (shipper)",modes:"any",eff:"Carrier refuses or holds dangerous goods until declaration, packing or labelling is fixed."},
+ {k:"oog",n:"OOG cargo acceptance issue",stage:"plan",days:5,cost:500,act:"main",stake:"Carrier",modes:"seaRoad",eff:"Special equipment or a lashing survey is needed before the carrier accepts the cargo."},
+ {k:"damage",n:"Cargo damage or shortage",stage:"delivery",days:1,cost:1500,act:"main",stake:"Carrier",modes:"any",eff:"Claim on the carrier or insurer; the loss falls on the party bearing risk when it happened."},
+ {k:"transship",n:"Missed transshipment connection",stage:"transit",days:5,cost:0,act:"main",stake:"Carrier",modes:"seaAir",eff:"Cargo waits at the hub for the next connection, so the ETA is revised."},
+ {k:"truck",n:"Trucking or delivery failure",stage:"delivery",days:1,cost:150,act:"final",stake:"Transport contractor",modes:"any",eff:"Re-delivery is needed, which hits SLA performance."},
+ {k:"dnd",n:"Demurrage and detention exposure",stage:"port",days:0,cost:600,act:"dthc",stake:"Carrier (equipment owner)",modes:"sea",eff:"Containers held beyond free time add cost to the shipment."},
+ {k:"storage",n:"Unplanned storage costs",stage:"port",days:2,cost:250,act:"dthc",stake:"Port terminal",modes:"any",eff:"Storage charges accrue while the cargo waits."},
+ {k:"delay",n:"Shipment delay or missed SLA",stage:"transit",days:2,cost:0,act:"main",stake:"Carrier",modes:"any",eff:"Delivery moves past the planned date and may miss the SLA."},
+ {k:"route",n:"Route disruption and alternative routing",stage:"transit",days:7,cost:400,act:"main",stake:"Carrier (external event)",modes:"any",eff:"Cargo is rerouted, adding transit days and cost."}];
+const CI=Object.fromEntries(CATS.map((c,i)=>[c.k,i]));
+const SEV=["Critical","High","Medium","Low"],SEVC={Critical:"#e6007e",High:"#eb6834",Medium:"#eda100",Low:"#1baf7a"};
+const WF=["Detection","Classification","Assignment","Investigation","Recovery action","Escalation","Resolution","Closure"];
+const ESC=["Not escalated","Escalated: operations lead","Escalated: management","Escalated: customer informed"];
+const CAUSE={none:"No party at fault (authority action or external event)",seller:"Seller at fault (documents, packing, labelling, late cargo)",buyer:"Buyer at fault (late clearance, permits, not ready to receive)",provider:"Service provider at fault (carrier, forwarder, broker, haulier)"};
+const STAKES=["Seller (shipper)","Buyer (consignee)","Freight forwarder","Carrier","Carrier (airline)","Carrier (equipment owner)","Carrier (external event)","Customs authority","Customs broker","Port terminal","Transport contractor","Insurer"];
+const modeOK=(cat,mode)=>{const sea=SEA_MODES.includes(mode),air=mode==="Air"||mode==="Courier";
+ return cat.modes==="any"||(cat.modes==="sea"&&sea)||(cat.modes==="air"&&air)||(cat.modes==="seaRoad"&&(sea||mode==="Road"||mode==="Multimodal"))||(cat.modes==="seaAir"&&(sea||air||mode==="Multimodal"))};
+const sevFor=d=>d>=7?"Critical":d>=4?"High":d>=2?"Medium":"Low";
+const STAGE_POS={plan:1,coord:2,transit:3,port:4,customs:4.5,delivery:5};
+
+/* ---------------- Shared shipment registry ---------------- */
+const SHIPS=new Map();let EXC=[],eSeq=0,sSeq=0;
+const TYMODE=["Courier","Air","Sea LCL","Sea FCL","Sea bulk / breakbulk"];
+const ORIG_SEA=[["Rotterdam","Netherlands"],["Shanghai","China"],["Houston","USA"],["Port Klang","Malaysia"],["Hamburg","Germany"],["Singapore","Singapore"],["Jebel Ali","UAE"]];
+const ORIG_AIR=[["Frankfurt","Germany"],["London","UK"],["Singapore","Singapore"],["Houston","USA"],["Dubai","UAE"]];
+const TYTERM=[["DAP","BP"],["FCA","OT"],["FCA","OT"],["FCA","OT"],["FOB","OT"]];
+function regSim(s){if(s.ref)return SHIPS.get(s.ref);const n=++sSeq;s.ref="SIM-"+String(n).padStart(4,"0");if(s.rel==null)s.rel=typeof day==="number"?day:0;
+ const o=(s.ty<2?ORIG_AIR:ORIG_SEA)[n%(s.ty<2?ORIG_AIR.length:ORIG_SEA.length)],tt=TYTERM[s.ty],port=PORTS[s.port]?PORTS[s.port].n:"Tamil Nadu";
+ const sh={ref:s.ref,src:"sim",live:s,mode:TYMODE[s.ty],origin:o[0],oc:o[1],dest:port,dc:"India",term:tt[0],pt:tt[1],place:tt[1]==="BP"?"Consignee site, Tamil Nadu (simulated)":tt[1]==="OT"?o[0]+(s.ty<2?" airport":" port")+" (simulated)":port,
+  seller:"Simulated supplier "+(n%9+1),buyer:"Simulated consignee (Tamil Nadu)",fp:null,ior:null,value:[2000,25000,15000,60000,120000][s.ty],sla:s.sla,
+  relT:simDate(s.rel),plannedT:simDate(s.rel+s.sla),amt:{},ov:{}};
+ SHIPS.set(s.ref,sh);return sh}
+/* expected remaining days for a live simulated shipment (read-only, no random numbers) */
+function nominal(s,i,sub){const v=id=>+$(id).value||0;switch(i){case 1:return Math.max(.1,v("p"+s.ty));case 2:return 1.5;
+ case 3:return Math.max(.5,v("t"+s.ty))*RES[s.res].tf+(s.dl||0);case 4:return sub===0?(PORTS[s.port].dmin+PORTS[s.port].dmax)/2+(CONFIG.customsBaseDays*CUST[s.agent!=null?s.agent:0].tf):CONFIG.customsBaseDays*CUST[s.agent!=null?s.agent:0].tf;default:return PORTS[s.port].road}}
+function liveEta(s){if(s.done)return s.rel+s.age;let rem=0;const cur=s.st,sub=s.sub||0,cus=CONFIG.customsBaseDays*CUST[s.agent!=null?s.agent:0].tf;
+ if(cur===4&&sub===0)rem+=(s.ph==="p"?Math.max(0,s.d-s.t):(PORTS[s.port].dmin+PORTS[s.port].dmax)/2)+cus;
+ else if(cur===4)rem+=(s.ph==="p"?Math.max(0,s.d-s.t):cus);
+ else rem+=(s.ph==="p"?Math.max(0,s.d-s.t):nominal(s,cur,0));
+ for(let i=cur+1;i<=5;i++)rem+=nominal(s,i,0);
+ for(const p of s.pend||[])if(!p.applied)rem+=p.days;
+ return s.rel+s.age+rem}
+function shipEta(sh){if(sh.src==="sim"&&sh.live)return simDate(liveEta(sh.live));return(sh.plannedT||0)+sh.addDays*DAY}
+function slaInfo(sh){const due=sh.relT+sh.sla*DAY,eta=sh.src==="sim"&&sh.live&&sh.live.done?simDate(sh.live.rel+sh.live.age):shipEta(sh);
+ const late=(eta-due)/DAY,done=sh.src==="sim"&&sh.live&&sh.live.done;
+ return{due,eta,late,done,label:late>0.05?(done?"Missed by ":"At risk: late by ")+late.toFixed(1)+" d":(done?"Met":"On track")+" ("+Math.max(0,-late).toFixed(1)+" d buffer)",bad:late>0.05}}
+
+/* ---------------- Exceptions ---------------- */
+function newExc(o){const id="EXC-"+String(++eSeq).padStart(4,"0");const c=CATS[CI[o.cat]];
+ const e=Object.assign({id,src:"manual",ship:"",cat:"delay",det:Date.now(),plan:"",actual:"",root:"",cause:"none",sev:"Medium",stake:c?c.stake:"",owner:"",cust:"",fin:0,corr:"",rec:"",eta:null,esc:"Not escalated",res:null,rem:"",stg:0,days:0,actv:c?c.act:"main",bearerOv:"def",log:[]},o);
+ e.log.push({t:e.det,m:"Detected"+(e.src==="sim"?" automatically by the simulation":"")});EXC.unshift(e);return e}
+/* apply operational consequences to the shared shipment record (and to the live simulation if it is in flight) */
+function applyImpact(e,sh){const c=CATS[CI[e.cat]];if(!sh)return;
+ if(sh.src==="sim"&&sh.live&&!sh.live.done){const s=sh.live;s.ex=1;e.liveRef=s;s.pend=s.pend||[];
+  const pos=s.st+(s.st===4&&s.sub===1?.5:0);const target=Math.max(STAGE_POS[c.stage],pos);
+  if(e.days>0)s.pend.push({pos:target,days:+e.days,eid:e.id});
+  if(e.fin>0){s.cost+=+e.fin;st.spend+=+e.fin}
+  const map={docs:0,delay:1,route:3,rollover:4,flight:4,congest:5,customs:6};
+  const r=map[e.cat],dd=+e.days||0,safe=r!=null&&(r<=4||(r===5&&s.port!=null)||(r===6&&s.agent!=null));
+  hooking=true;try{if(safe)raise(r,dd,s);else{st.al++;if(r!=null){st.ar[r].n++;st.ar[r].d+=dd}}}finally{hooking=false}}
+ e.applied=1;e.eta=shipEta(sh)}
+/* commercial consequence: who should bear the extra cost */
+function bearer(e,sh){if(!sh)return{p:"-",why:"No shipment linked."};const m=matrix(sh),r=m[AI[e.actv]||0],pn=p=>partyName(sh,p);
+ if(e.bearerOv&&e.bearerOv!=="def")return{p:e.bearerOv,why:"Customised allocation (overrides the suggested rule).",custom:true};
+ if(e.cat==="damage")return{p:r.risk,why:"Loss or damage falls on the party bearing cargo risk at that point ("+pn(r.risk)+" for "+r.a.n.toLowerCase()+" under "+sh.term+"), who claims against the carrier or insurer. Paying for the activity ("+pn(r.pay==="opt"?r.risk:r.pay)+") does not decide this."};
+ if(e.cause==="seller")return{p:"S",why:"The seller caused the exception, so the seller bears the extra cost, whatever the Incoterm."};
+ if(e.cause==="buyer")return{p:"B",why:"The buyer caused the exception, so the buyer bears the extra cost, whatever the Incoterm."};
+ const pay=r.pay==="opt"?r.risk:r.pay;
+ if(e.cause==="provider")return{p:pay,why:pn(pay)+" contracted "+r.a.n.toLowerCase()+" under "+sh.term+", so it pays first and claims against the service provider at fault, within that provider's liability terms."};
+ return{p:pay,why:"No party is at fault, so the cost follows the party responsible for "+r.a.n.toLowerCase()+" under "+sh.term+": "+pn(pay)+(r.risk&&r.risk!==pay?". Note: cargo risk at this point sits with "+pn(r.risk)+", which is a separate question from who pays.":".")}}
+function status(e){return e.stg>=7?"Closed":e.stg>=6?"Resolved":"Open"}
+/* advance-step validation */
+function canAdvance(e){const k=e.stg+1,err=[];
+ if(k===2&&(!e.owner||!e.owner.trim()))err.push("Assign an owner before moving to Assignment.");
+ if(k===2&&!e.stake)err.push("Select the responsible stakeholder.");
+ if(k===3&&(!e.root||e.root.trim().length<5))err.push("Record the root cause (at least 5 characters) to complete the investigation.");
+ if(k===4&&((!e.corr||e.corr.trim().length<5)||(!e.rec||e.rec.trim().length<5)))err.push("Record both a corrective action and a recovery plan (at least 5 characters each).");
+ if(k===4&&!e.eta)err.push("Set the revised ETA.");
+ if(k===5&&e.sev==="Critical"&&e.esc==="Not escalated")err.push("Critical exceptions must be escalated before moving on.");
+ if(k===6&&!e.res)err.push("Set the resolution date.");
+ if(k===6&&e.res&&e.res<e.det-DAY)err.push("The resolution date cannot be before the detection date.");
+ if(k===6&&(!e.actual||!e.actual.trim()))err.push("Record the actual milestone achieved.");
+ if(k===7&&(!e.rem||e.rem.trim().length<5))err.push("Add closure remarks (at least 5 characters).");
+ if(k>7)err.push("This exception is already closed.");return err}
+function validateExc(e){const err=[];
+ if(!e.ship||!SHIPS.has(e.ship))err.push("Select a valid shipment reference.");
+ if(!CATS[CI[e.cat]])err.push("Select an exception category.");
+ if(!SEV.includes(e.sev))err.push("Select a severity.");
+ const sh=SHIPS.get(e.ship),c=CATS[CI[e.cat]];
+ if(sh&&c&&!modeOK(c,sh.mode))err.push("'"+c.n+"' does not apply to a "+sh.mode+" shipment.");
+ if(sh&&sh.src==="sim"&&sh.live&&sh.live.done&&!e.applied)err.push("This simulated shipment is already delivered. Pick a shipment that is still in flight.");
+ if(!(e.days>=0&&e.days<=60))err.push("Delay must be between 0 and 60 days.");
+ if(!(e.fin>=0&&e.fin<=1e7))err.push("Financial impact must be between 0 and 10,000,000 USD.");
+ if(!e.det)err.push("Set the detection date and time.");
+ if(e.eta&&e.det&&e.eta<e.det-DAY)err.push("Revised ETA cannot be before the detection date.");
+ return err}
+
+/* ---------------- Simulation hooks (no random numbers used) ---------------- */
+const SIMR=[{cat:"docs",stake:"Seller (shipper)",root:"Document errors found at source; rework needed before clearance."},
+ {cat:"delay",stake:"Carrier",root:"Sea transit delay on the carrier's schedule."},
+ {cat:"delay",stake:"Carrier (airline)",root:"Air or courier transit delay."},
+ {cat:"route",stake:"Carrier (external event)",root:"Carrier rerouted around the Red Sea / Strait of Hormuz."},
+ {cat:"rollover",stake:"Carrier",root:"Booked capacity unavailable; cargo rolled to the next sailing or flight."},
+ {cat:"congest",stake:"Port terminal",root:"Terminal congestion at the discharge port."},
+ {cat:"customs",stake:"Customs authority",root:"Customs query or hold during clearance."}];
+let hooking=false;
+function fromSim(r,d,s){if(hooking||!s)return;const sh=regSim(s),m=SIMR[r];let cat=m.cat;if(cat==="rollover"&&s.ty<2)cat="flight";
+ const late=(liveEta(s)-s.rel)>s.sla,sev0=sevFor(d),sev=late&&sev0!=="Critical"?SEV[Math.max(0,SEV.indexOf(sev0)-1)]:sev0;
+ const e=newExc({src:"sim",ship:sh.ref,cat,det:simDate(day),days:d,sev,stake:m.stake,root:m.root,owner:"Control Tower desk (simulated)",
+  plan:"Delivery (POD) by "+fD(simDate(s.rel+s.sla)),cust:late?"Delivery likely to miss the "+s.sla+"-day SLA.":"Delay absorbed within the SLA buffer so far.",
+  fin:Math.round(d*(s.ty<2?40:75)),corr:"",rec:"",esc:sev==="Critical"||sev==="High"?ESC[1]:ESC[0],stg:2,cause:r===0?"seller":r===6||r===3?"none":"provider"});
+ e.log.push({t:e.det,m:"Classified and assigned automatically"});e.eta=simDate(liveEta(s));e.applied=1;e.liveRef=s;dirty=1}
+function onDelivered(s){for(const e of EXC)if(e.liveRef===s&&e.stg<6){const pod=simDate(s.rel+s.age);e.actual="POD "+fDT(pod)+(s.age>s.sla?" (SLA missed)":" (within SLA)");e.eta=pod;dirty=1;
+  if(e.src!=="sim"){e.log.push({t:pod,m:"Shipment delivered; workflow left with the owner"});continue}e.res=pod;e.corr=e.corr||"Monitored by control tower; carrier and agents chased.";e.rec=e.rec||"Recovered within the shipment's remaining stages.";e.stg=6;e.log.push({t:e.res,m:"Resolved on delivery"});dirty=1}}
+function applyPending(){for(const s of S){if(!s.pend)continue;const pos=s.st+(s.st===4&&s.sub===1?.5:0);
+ for(const p of s.pend)if(!p.applied&&pos>=p.pos&&s.ph==="p"){s.d+=p.days;p.applied=1}}}
+let dirty=1;
+function install(){
+ const _reset=reset,_spawn=spawn,_raise=raise,_step=step;
+ reset=function(){_reset.apply(this,arguments);for(const[k,v]of[...SHIPS])if(v.src==="sim")SHIPS.delete(k);EXC=EXC.filter(e=>SHIPS.has(e.ship));sSeq=0;dirty=1};
+ spawn=function(ty){_spawn.apply(this,arguments);const s=S[S.length-1];if(s){if(s.rel==null)s.rel=day;regSim(s)}};
+ raise=function(r,d,s){_raise.apply(this,arguments);if(s){if(s.rel==null)s.rel=day;fromSim(r,d,s)}};
+ step=function(dt){const before=S.slice();_step.apply(this,arguments);applyPending();for(const s of before)if(s.done)onDelivered(s)};
+ $("rs").onclick=reset}
+
+/* ---------------- Demonstration data (fictitious) ---------------- */
+const DEMO_NOW=BASE+14*DAY;
+function demoShip(o){const sh=Object.assign({src:"demo",live:null,fp:null,ior:null,amt:{},ov:{}},o);sh.relT=BASE+o.rel*DAY;sh.plannedT=sh.relT+o.plan*DAY;delete sh.rel;delete sh.plan;SHIPS.set(sh.ref,sh);return sh}
+function seedDemo(withEx){for(const[k,v]of[...SHIPS])if(v.src==="demo")SHIPS.delete(k);EXC=EXC.filter(e=>{const s=SHIPS.get(e.ship);return s&&s.src==="sim"});eSeq=EXC.reduce((m,e)=>Math.max(m,+e.id.slice(4)||0),0);
+ const P={seller:"Demo Seller B.V. (fictitious)",buyer:"Demo Buyer Pvt Ltd (fictitious)"};
+ demoShip({ref:"DEMO-RTM-MAA-001",mode:"Sea FCL",origin:"Rotterdam",oc:"Netherlands",dest:"Chennai",dc:"India",term:"DAP",pt:"BP",place:"Buyer's warehouse, Sriperumbudur, Tamil Nadu (fictitious)",...P,value:85000,sla:30,rel:-10,plan:26});
+ demoShip({ref:"DEMO-SHA-MAA-002",mode:"Sea FCL",origin:"Shanghai",oc:"China",dest:"Chennai Port",dc:"India",term:"CIF",pt:"DT",place:"Chennai Port, Tamil Nadu",seller:"Demo Exporter Co. (fictitious)",buyer:"Demo Buyer Pvt Ltd (fictitious)",value:120000,sla:40,rel:-20,plan:34});
+ demoShip({ref:"DEMO-FRA-MAA-003",mode:"Air",origin:"Frankfurt",oc:"Germany",dest:"Chennai Airport",dc:"India",term:"FCA",pt:"OT",place:"Frankfurt airport cargo terminal",seller:"Demo Spares GmbH (fictitious)",buyer:"Demo Manufacturing Ltd (fictitious)",value:40000,sla:10,rel:8,plan:6});
+ demoShip({ref:"DEMO-HOU-TUT-004",mode:"Sea bulk / breakbulk",origin:"Houston",oc:"USA",dest:"V.O.C. Port, Thoothukudi",dc:"India",term:"FOB",pt:"OT",place:"Port of Houston",seller:"Demo Heavy Industries Inc. (fictitious)",buyer:"Demo Energy Project Ltd (fictitious)",value:450000,sla:55,rel:-30,plan:48});
+ demoShip({ref:"DEMO-JEA-ENR-005",mode:"Sea LCL",origin:"Jebel Ali",oc:"UAE",dest:"Kamarajar Port, Ennore",dc:"India",term:"CPT",pt:"DT",place:"Ennore CFS, Tamil Nadu (fictitious)",seller:"Demo Chemicals FZE (fictitious)",buyer:"Demo Buyer Pvt Ltd (fictitious)",value:30000,sla:25,rel:-12,plan:18});
+ demoShip({ref:"DEMO-SIN-MAA-006",mode:"Courier",origin:"Singapore",oc:"Singapore",dest:"Chennai",dc:"India",term:"DDP",pt:"BP",place:"Buyer's site, Guindy Industrial Estate, Chennai (fictitious)",seller:"Demo Trading Pte Ltd (fictitious)",buyer:"Demo Contractor Pvt Ltd (fictitious)",value:6000,sla:5,rel:9,plan:3});
+if(withEx){
+ const X=(o,stgLog)=>{const e=newExc(Object.assign({src:"demo"},o));e.log=[{t:e.det,m:"Detected"}];(stgLog||[]).forEach((m,i)=>e.log.push({t:e.det+(i+1)*3600e3,m}));return e};
+ X({ship:"DEMO-SHA-MAA-002",cat:"rollover",det:BASE+3*DAY,days:6,fin:0,sev:"High",stake:"Carrier",owner:"Ocean desk (demo)",root:"Vessel overbooked at Shanghai; container rolled to the next sailing.",cause:"provider",plan:"Departure Shanghai "+fD(BASE+2*DAY),actual:"Departed "+fD(BASE+8*DAY),cust:"Arrival 6 days later; buyer's project stock buffer covers 4 days.",corr:"Confirmed priority loading on next sailing; rollover clause checked.",rec:"Pre-book customs at Chennai to recover 1-2 days on arrival.",esc:ESC[1],stg:4},["Classified","Assigned","Investigated","Recovery action recorded"]);
+ X({ship:"DEMO-SHA-MAA-002",cat:"dnd",det:BASE+12*DAY,days:0,fin:900,sev:"Medium",stake:"Carrier (equipment owner)",owner:"Import desk (demo)",root:"",cause:"buyer",plan:"Container return within 7 free days",actual:"",cust:"Extra cost only; no delivery impact.",esc:ESC[0],stg:2},["Classified","Assigned"]);
+ X({ship:"DEMO-FRA-MAA-003",cat:"flight",det:BASE+10*DAY,days:2,fin:380,sev:"Medium",stake:"Carrier (airline)",owner:"Air desk (demo)",root:"Scheduled freighter cancelled for technical reasons.",cause:"provider",plan:"Arrival Chennai "+fD(BASE+13*DAY),actual:"",cust:"AOG-type spare arrives 2 days later.",corr:"",rec:"",esc:ESC[0],stg:3},["Classified","Assigned","Investigated"]);
+ X({ship:"DEMO-FRA-MAA-003",cat:"docs",det:BASE+9*DAY,days:1,fin:80,sev:"Low",stake:"Seller (shipper)",owner:"Air desk (demo)",root:"Invoice value did not match the air waybill declaration.",cause:"seller",plan:"Export filing "+fD(BASE+9*DAY),actual:"Corrected and filed "+fD(BASE+10*DAY),cust:"None after correction.",corr:"Seller reissued the commercial invoice.",rec:"Filed corrected export declaration the same day.",esc:ESC[0],res:BASE+10*DAY,rem:"Seller briefed on document checklist.",stg:7},["Classified","Assigned","Investigated","Recovery action recorded","Escalation: not required","Resolved","Closed"]);
+ X({ship:"DEMO-HOU-TUT-004",cat:"oog",det:BASE-25*DAY,days:5,fin:1200,sev:"High",stake:"Carrier",owner:"Project cargo desk (demo)",root:"Carrier requested a lashing survey for the out-of-gauge module before acceptance.",cause:"none",plan:"Loading Houston "+fD(BASE-22*DAY),actual:"Loaded "+fD(BASE-17*DAY),cust:"Project milestone at risk; buyer informed.",corr:"Marine warranty surveyor approved the lashing plan.",rec:"Prioritised discharge slot at V.O.C. Port requested.",esc:ESC[2],stg:5},["Classified","Assigned","Investigated","Recovery action recorded","Escalated to management"]);
+ X({ship:"DEMO-HOU-TUT-004",cat:"congest",det:BASE+12*DAY,days:3,fin:0,sev:"Medium",stake:"Port terminal",owner:"",root:"",cause:"none",plan:"Discharge Thoothukudi "+fD(BASE+18*DAY),cust:"",esc:ESC[0],stg:0});
+ X({ship:"DEMO-JEA-ENR-005",cat:"dg",det:BASE-8*DAY,days:3,fin:250,sev:"Medium",stake:"Seller (shipper)",owner:"DG desk (demo)",root:"UN packaging marks missing on two drums.",cause:"seller",plan:"CFS cut-off "+fD(BASE-7*DAY),actual:"Accepted "+fD(BASE-5*DAY),cust:"3-day delay, absorbed within SLA.",corr:"Seller re-marked drums; DG declaration reissued.",rec:"Booked next consolidation box.",esc:ESC[0],res:BASE-5*DAY,stg:6},["Classified","Assigned","Investigated","Recovery action recorded","Escalation: not required","Resolved"]);
+ X({ship:"DEMO-SIN-MAA-006",cat:"truck",det:BASE+12*DAY,days:1,fin:150,sev:"Low",stake:"Transport contractor",owner:"Courier desk (demo)",root:"Courier van broke down on the last mile; replacement van sent.",cause:"provider",plan:"Delivery "+fD(BASE+12*DAY),actual:"Delivered "+fD(BASE+13*DAY),cust:"One day late; buyer accepted.",corr:"Replacement van dispatched within 4 hours.",rec:"Delivered next morning.",esc:ESC[0],res:BASE+13*DAY,rem:"Courier asked for a vehicle maintenance report.",stg:7},["Classified","Assigned","Investigated","Recovery action recorded","Escalation: not required","Resolved","Closed"]);
+ }
+ for(const e of EXC)if(e.src==="demo")e.applied=1;for(const e of EXC)if(e.src==="demo")e.eta=shipEta(SHIPS.get(e.ship))}
+/* demo shipment ETA follows its exceptions */
+const _shipEta=shipEta;shipEta=function(sh){if(sh.src==="demo"){let d=0;for(const e of EXC)if(e.ship===sh.ref&&e.applied)d+=+e.days||0;return sh.plannedT+d*DAY}return _shipEta(sh)};
+const extraCost=sh=>EXC.filter(e=>e.ship===sh.ref).reduce((a,e)=>a+(+e.fin||0),0);
+
+/* ---------------- Persistence (this browser only, optional) ---------------- */
+const SK="iffx.modules.v3";
+function save(){return;try{const ships=[...SHIPS.values()].filter(s=>s.src==="demo").map(s=>{const o=Object.assign({},s);delete o.live;return o});
+ const ex=EXC.filter(e=>{const s=SHIPS.get(e.ship);return s&&s.src==="demo"}).map(e=>{const o=Object.assign({},e);delete o.liveRef;return o});
+ localStorage.setItem(SK,JSON.stringify({ships,ex}))}catch(err){}}
+function load(){try{const j=JSON.parse(localStorage.getItem(SK)||"null");if(!j||!Array.isArray(j.ships)||!j.ships.length)return false;
+ j.ships.forEach(s=>{if(s&&s.ref&&TERMS[s.term]){s.src="demo";SHIPS.set(s.ref,s)}});EXC=(j.ex||[]).filter(e=>e&&e.id&&SHIPS.has(e.ship));eSeq=EXC.reduce((m,e)=>Math.max(m,+String(e.id).slice(4)||0),0);return true}catch(err){return false}}
+
+/* ---------------- UI helpers ---------------- */
+const chip=(t,title)=>`<span class="chip c${t}" title="${esc(title)}">${t}</span>`;
+const opt=(v,l,s)=>`<option value="${esc(v)}"${s?" selected":""}>${esc(l)}</option>`;
+const msg=(cls,arr)=>arr.length?`<div class="xmsg ${cls}">${arr.map(m=>`<div>${esc(m)}</div>`).join("")}</div>`:"";
+const pill=sev=>`<span class="pill" style="--pc:${SEVC[sev]||"#888"}">${esc(sev)}</span>`;
+const srcLbl={sim:"Simulation (auto)",manual:"Logged by user",demo:"Demo scenario"};
+function shipLabel(sh){return sh.ref+" · "+sh.origin+" → "+sh.dest+" · "+sh.mode+" · "+sh.term}
+
+/* ---------------- Exception Management UI ---------------- */
+let selEx=null,showN=40,logOpen=false,demoSteps=null;const F={st:"open",sev:"all",src:"all",q:""};
+function exStats(){const o={tot:EXC.length,open:0,esc:0,res:0,crit:0,days:0,fin:0,sla:0};
+ for(const e of EXC){const s=status(e);if(s==="Open")o.open++;else o.res++;if(e.esc!==ESC[0]&&e.stg<6)o.esc++;if((e.sev==="Critical"||e.sev==="High")&&e.stg<6)o.crit++;o.days+=+e.days||0;o.fin+=+e.fin||0}
+ for(const sh of SHIPS.values()){if(EXC.some(e=>e.ship===sh.ref)&&slaInfo(sh).bad)o.sla++}return o}
+function buildEx(){const b=$("xmExB");if(b.dataset.built)return;b.dataset.built=1;
+ b.innerHTML=`<div class="xnote">Simulated data only. Records come from the running simulation, from you, or from fictitious demo scenarios. No real shipments are shown.</div>
+ <div class="kpis" id="xmK" style="margin:10px 0"></div>
+ <div class="xbar"><button id="xmLog" class="c">+ Log exception</button><button id="xmDemo" class="a">Run demo: Rotterdam → Chennai (DAP), customs hold 5 days</button><button id="xmSample" class="pr">Load sample scenarios</button><button id="xmCloseAll" class="pr">Close all resolved</button><button id="xmReset" class="pr">Clear register</button></div>
+ <div id="xmDemoBox"></div><div id="xmForm"></div>
+ <div class="xbar" style="margin-top:10px"><label>Status <select id="xfSt">${opt("open","Open")}${opt("all","All")}${opt("Resolved","Resolved")}${opt("Closed","Closed")}${opt("esc","Escalated")}</select></label>
+ <label>Severity <select id="xfSev">${opt("all","All")}${SEV.map(s=>opt(s,s)).join("")}</select></label>
+ <label>Source <select id="xfSrc">${opt("all","All")}${opt("sim","Simulation (auto)")}${opt("manual","Logged by user")}${opt("demo","Demo scenario")}</select></label>
+ <label style="flex:1;min-width:160px">Search <input id="xfQ" type="text" placeholder="Ref, shipment, category, owner"></label></div>
+ <div class="wrap"><table class="xt" id="xmT"></table></div><div id="xmMore"></div><div id="xmD"></div>
+ <details class="xsub"><summary>Exception categories and their simulated consequences</summary><div class="wrap"><table class="xt"><tr><th>Category</th><th>Applies to</th><th>Default impact</th><th>Lands in stage</th><th>Commercial activity</th></tr>${CATS.map(c=>`<tr><td>${esc(c.n)}</td><td>${{any:"All modes",sea:"Sea",air:"Air / courier",seaRoad:"Sea / road",seaAir:"Sea / air"}[c.modes]}</td><td>${esc(c.eff)} (${c.days} d, ${usd(c.cost)})</td><td>${{plan:"Planning",coord:"Coordination",transit:"Transit",port:"Port terminal",customs:"Customs clearance",delivery:"Delivery"}[c.stage]}</td><td>${esc(ACTS[AI[c.act]].n)}</td></tr>`).join("")}</table></div></details>`;
+ $("xmLog").onclick=()=>{logOpen=!logOpen;renderForm()};$("xmDemo").onclick=runDemo;
+ let rsT=0;$("xmReset").onclick=()=>{const bt=$("xmReset");if(!bt.dataset.arm){bt.dataset.arm=1;bt.textContent="Click again to clear";clearTimeout(rsT);rsT=setTimeout(()=>{delete bt.dataset.arm;bt.textContent="Clear register"},4000);return}
+  delete bt.dataset.arm;bt.textContent="Clear register";EXC=[];eSeq=0;seedDemo(false);demoSteps=null;selEx=null;renderAll(true);toast("Register cleared.")};
+ $("xmSample").onclick=()=>{seedDemo(true);demoSteps=null;selEx=null;F.st="all";$("xfSt").value="all";renderAll(true);toast("Sample scenarios loaded (fictitious demo data).")};
+ $("xmCloseAll").onclick=()=>{let n=0;for(const e of EXC)if(e.stg===6){e.rem=e.rem||"Closed after resolution review (bulk close).";e.stg=7;e.log.push({t:e.res||Date.now(),m:"Closed (bulk)"});n++}save();renderAll(true);toast(n?n+" resolved exception(s) closed.":"No resolved exceptions to close.")};
+ [["xfSt","st"],["xfSev","sev"],["xfSrc","src"]].forEach(([id,k])=>$(id).onchange=()=>{F[k]=$(id).value;showN=40;renderTable()});$("xfQ").oninput=()=>{F.q=$("xfQ").value.toLowerCase();showN=40;renderTable()}}
+function toast(t){const d=document.createElement("div");d.className="xtoast";d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2600)}
+function renderK(){const o=exStats();if($("xmK"))$("xmK").innerHTML=[["Total exceptions",o.tot],["Open",o.open,o.open?"var(--b)":""],["Escalated",o.esc,o.esc?"var(--m)":""],["Resolved / closed",o.res],["Critical / high (open)",o.crit,o.crit?"var(--m)":""],["Delay days logged",o.days.toFixed(0)],["Financial impact",usd(o.fin)],["Shipments missing SLA",o.sla,o.sla?"var(--m)":""]].map(k=>`<div class="k" style="--c:${k[2]||"var(--g)"}"><b>${k[1]}</b><span>${k[0]}</span></div>`).join("");
+ $("xmExBadge").innerHTML=o.tot?`<span class="xb">${o.open} open</span>${o.esc?`<span class="xb m">${o.esc} escalated</span>`:""}`:""}
+function filtered(){return EXC.filter(e=>{const s=status(e);if(F.st==="open"&&s!=="Open")return false;if(F.st==="esc"&&!(e.esc!==ESC[0]&&e.stg<6))return false;if(F.st!=="all"&&F.st!=="open"&&F.st!=="esc"&&s!==F.st)return false;
+ if(F.sev!=="all"&&e.sev!==F.sev)return false;if(F.src!=="all"&&e.src!==F.src)return false;
+ if(F.q){const c=CATS[CI[e.cat]];if(!(e.id+" "+e.ship+" "+c.n+" "+e.owner+" "+e.stake).toLowerCase().includes(F.q))return false}return true})}
+function renderTable(){const L=filtered(),rows=L.slice(0,showN);
+ $("xmT").innerHTML=`<tr><th>Ref</th><th>Shipment</th><th>Category</th><th>Severity</th><th>Status / step</th><th>Owner</th><th>Revised ETA</th><th>Impact</th><th>Escalation</th><th>Source</th></tr>`+
+ (rows.length?rows.map(e=>{const c=CATS[CI[e.cat]];return`<tr class="xr${e.id===selEx?" sel":""}" data-id="${esc(e.id)}" tabindex="0"><td><b>${esc(e.id)}</b></td><td>${esc(e.ship)}</td><td>${esc(c.n)}</td><td>${pill(e.sev)}</td><td>${status(e)}${e.stg<6?" · "+WF[e.stg]:""}</td><td>${esc(e.owner||"Unassigned")}</td><td>${fD(e.eta)}</td><td>${e.days?"+"+(+e.days).toFixed(1)+" d ":""}${e.fin?usd(e.fin):""}</td><td>${e.esc===ESC[0]?"-":esc(e.esc.replace("Escalated: ",""))}</td><td class="mut">${srcLbl[e.src]}</td></tr>`}).join(""):`<tr><td colspan="10" class="mut">No exceptions match the filters.${EXC.length?"":" The register is empty. Start the monthly cycle, log an exception, load the sample scenarios or run the demo."}</td></tr>`);
+ $("xmMore").innerHTML=L.length>showN?`<button class="pr" id="xmMoreB">Show more (${L.length-showN} hidden)</button>`:"";if($("xmMoreB"))$("xmMoreB").onclick=()=>{showN+=40;renderTable()};
+ $("xmT").querySelectorAll("tr.xr").forEach(tr=>{const f=()=>{selEx=tr.dataset.id;renderTable();renderDetail(true)};tr.onclick=f;tr.onkeydown=ev=>{if(ev.key==="Enter")f()}})}
+function shipOpts(sel){const live=[...SHIPS.values()].filter(s=>s.src==="sim"&&s.live&&(!s.live.done||s.ref===sel)),demo=[...SHIPS.values()].filter(s=>s.src==="demo");
+ return`<optgroup label="Demo shipments (fictitious)">${demo.map(s=>opt(s.ref,shipLabel(s),s.ref===sel)).join("")}</optgroup>`+(live.length?`<optgroup label="Live simulation, in flight (${live.length})">${live.slice(0,80).map(s=>opt(s.ref,shipLabel(s)+" · stage "+["","Planning","Coordination","Transit","Port/customs","Delivery"][s.live.st],s.ref===sel)).join("")}</optgroup>`:"")}
+function renderForm(){const box=$("xmForm");if(!logOpen){box.innerHTML="";return}
+ const live=[...SHIPS.values()].some(s=>s.src==="sim"&&s.live&&!s.live.done);
+ box.innerHTML=`<div class="xpanel"><b>Log a new exception</b><p class="mut" style="margin:4px 0 8px">The operational consequence (delay and cost) is applied to the shipment as soon as you log it.${live?" Pick a live simulated shipment to see the simulator's KPIs react.":" Start the monthly cycle to log exceptions against live simulated shipments."}</p>
+ <div class="xf"><label>Shipment reference<select id="nfShip">${shipOpts("DEMO-RTM-MAA-001")}</select></label>
+ <label>Exception category<select id="nfCat">${CATS.map(c=>opt(c.k,c.n)).join("")}</select></label>
+ <label>Delay (days)<input id="nfDays" type="number" min="0" max="60" step="0.5"></label>
+ <label>Financial impact (USD)<input id="nfFin" type="number" min="0" step="10"></label>
+ <label>Severity<select id="nfSev">${SEV.map(s=>opt(s,s)).join("")}</select></label>
+ <label>Responsible stakeholder<select id="nfStake">${STAKES.map(s=>opt(s,s)).join("")}</select></label>
+ <label>Detected (date and time)<input id="nfDet" type="datetime-local"></label>
+ <label>Assigned owner<input id="nfOwner" type="text" placeholder="e.g. Import desk"></label>
+ <label class="wide">Customer impact<input id="nfCust" type="text" placeholder="What the customer will notice"></label></div>
+ <div id="nfMsg"></div><div class="xbar"><button id="nfSave">Log exception</button><button id="nfCancel" class="pr">Cancel</button></div></div>`;
+ const fill=()=>{const c=CATS[CI[$("nfCat").value]],sh=SHIPS.get($("nfShip").value);$("nfDays").value=c.days;$("nfFin").value=c.cost;$("nfSev").value=sevFor(c.days);$("nfStake").value=c.stake;
+  $("nfDet").value=toDTIn(sh&&sh.src==="sim"?simDate(day):DEMO_NOW);check()};
+ const check=()=>{const c=CATS[CI[$("nfCat").value]],sh=SHIPS.get($("nfShip").value);$("nfMsg").innerHTML=sh&&c&&!modeOK(c,sh.mode)?msg("err",["'"+c.n+"' does not apply to a "+sh.mode+" shipment."]):""};
+ $("nfCat").onchange=fill;$("nfShip").onchange=fill;fill();$("nfCancel").onclick=()=>{logOpen=false;renderForm()};
+ $("nfSave").onclick=()=>{const sh=SHIPS.get($("nfShip").value);
+  const e={src:"manual",ship:$("nfShip").value,cat:$("nfCat").value,days:+$("nfDays").value,fin:+$("nfFin").value,sev:$("nfSev").value,stake:$("nfStake").value,det:fromIn($("nfDet").value),owner:$("nfOwner").value.trim(),cust:$("nfCust").value.trim()};
+  if($("nfDays").value===""||isNaN(e.days))e.days=-1;if($("nfFin").value===""||isNaN(e.fin))e.fin=-1;
+  const err=validateExc(e);if(err.length){$("nfMsg").innerHTML=msg("err",err);return}
+  const c=CATS[CI[e.cat]];e.actv=c.act;e.plan="Delivery by "+fD(sh.relT+sh.sla*DAY);e.stg=e.owner?2:1;
+  const x=newExc(e);x.log.push({t:x.det,m:"Classified"+(x.owner?"; assigned to "+x.owner:"")});applyImpact(x,sh);
+  logOpen=false;selEx=x.id;F.st="open";$("xfSt").value="open";save();renderAll(true);toast(x.id+" logged. ETA and cost updated for "+sh.ref+".")}}
+function ctxBox(e,sh){const m=matrix(sh),r=m[AI[e.actv]||0],b=bearer(e,sh),pn=p=>esc(partyName(sh,p));
+ const ch=(lbl,p)=>p&&p!=="-"?`<div><span class="mut">${lbl}:</span> <b>${pn(p)}</b></div>`:`<div><span class="mut">${lbl}:</span> -</div>`;
+ return`<div class="xctx"><b>Commercial context (${esc(sh.term)} ${esc(sh.place)})</b>
+ <div class="xf" style="margin-top:6px"><label>Affected activity<select id="dActv">${ACTS.map(a=>opt(a.k,a.n,a.k===e.actv)).join("")}</select></label>
+ <label>Cause<select id="dCause">${Object.entries(CAUSE).map(([k,v])=>opt(k,v,k===e.cause)).join("")}</select></label></div>
+ <div class="xgrid4">${ch("Arranges",r.arr)}${ch("Pays",r.pay==="opt"?"-":r.pay)}${ch("Bears cargo risk",r.risk)}${ch("Contractually / legally obliged",r.legal)}</div>
+ <div class="mut" style="margin-top:4px">Executed by: ${r.ex.length?r.ex.map(x=>esc(x.n)).join(", "):"the obliged party itself"}${r.note?" · "+esc(r.note):""}</div>
+ <div class="xbear${b.custom?" cu":""}"><b>Extra cost of ${usd(e.fin)} borne by: ${pn(b.p)}</b>${b.custom?' <span class="xb m">Customised</span>':""}<div>${esc(b.why)}</div>
+ <label style="margin-top:6px;max-width:320px">Override allocation<select id="dBear">${opt("def","Use the rule above",e.bearerOv==="def")}${opt("S","Seller",e.bearerOv==="S")}${opt("B","Buyer",e.bearerOv==="B")}${opt("SB","Split 50 / 50",e.bearerOv==="SB")}</select></label></div></div>`}
+function renderDetail(scroll){const box=$("xmD"),e=EXC.find(x=>x.id===selEx);if(!e){box.innerHTML="";return}
+ const sh=SHIPS.get(e.ship),c=CATS[CI[e.cat]],sl=sh?slaInfo(sh):null,dis=e.stg>=7?" disabled":"";
+ box.innerHTML=`<div class="xpanel" id="xmDet"><div class="xhead"><div><b style="font-size:16px">${esc(e.id)}</b> ${pill(e.sev)} <span class="xb">${status(e)}</span>${e.esc!==ESC[0]?` <span class="xb m">${esc(e.esc)}</span>`:""}<div class="mut">${esc(c.n)} · ${srcLbl[e.src]} · detected ${fDT(e.det)}</div></div><button class="pr" id="dClose">Close panel</button></div>
+ ${sh?`<div class="xship"><div><span class="mut">Shipment</span><b>${esc(sh.ref)}</b>${esc(sh.origin)}, ${esc(sh.oc)} → ${esc(sh.dest)}, ${esc(sh.dc)} · ${esc(sh.mode)}</div><div><span class="mut">Incoterm</span><b>${esc(sh.term)}</b>${esc(sh.place)}</div><div><span class="mut">Planned delivery</span><b>${fD(sh.plannedT)}</b>SLA ${sh.sla} d (due ${fD(sl.due)})</div><div><span class="mut">Revised ETA</span><b>${fD(sl.eta)}</b><span style="color:${sl.bad?"var(--m)":"var(--g)"};font-weight:700">SLA: ${esc(sl.label)}</span></div><div><span class="mut">Exception cost on shipment</span><b>${usd(sh.src==="demo"?extraCost(sh):EXC.filter(x=>x.ship===sh.ref).reduce((a,x)=>a+(+x.fin||0),0))}</b>${sh.src==="sim"?"Added to simulator freight spend":"Demo shipment"}</div></div>`:""}
+ <div class="wf">${WF.map((w,i)=>`<span class="${i<=e.stg?"dn":""}${i===e.stg+1&&e.stg<7?" nx":""}">${i<=e.stg?"✓ ":""}${w}</span>`).join("")}</div>
+ <div class="xbar"><button id="dAdv"${e.stg>=7?" disabled":""}>${e.stg>=7?"Closed":"Complete step: "+WF[e.stg+1]}</button><button class="pr" id="dBack"${e.stg<=0?" disabled":""}>${e.stg>=7?"Reopen":"Step back"}</button></div><div id="dMsg"></div>
+ <div class="xf"><label>Exception reference<input type="text" value="${esc(e.id)}" disabled></label><label>Shipment reference<input type="text" value="${esc(e.ship)}" disabled></label>
+ <label>Category<input type="text" value="${esc(c.n)}" disabled></label><label>Detected<input type="text" value="${esc(fDT(e.det))}" disabled></label>
+ <label>Severity<select id="dSev"${dis}>${SEV.map(s=>opt(s,s,s===e.sev)).join("")}</select></label>
+ <label>Responsible stakeholder<select id="dStake"${dis}>${STAKES.map(s=>opt(s,s,s===e.stake)).join("")}${STAKES.includes(e.stake)?"":opt(e.stake,e.stake,true)}</select></label>
+ <label>Assigned owner<input id="dOwner" type="text" value="${esc(e.owner)}"${dis}></label>
+ <label>Planned milestone<input id="dPlan" type="text" value="${esc(e.plan)}"${dis}></label>
+ <label>Actual milestone<input id="dAct" type="text" value="${esc(e.actual)}" placeholder="e.g. Released by customs 18 Dec"${dis}></label>
+ <label>Delay applied<input type="text" value="${(+e.days||0).toFixed(1)} days" disabled></label>
+ <label>Financial impact (USD)<input id="dFin" type="number" min="0" step="10" value="${+e.fin||0}"${dis}></label>
+ <label>Revised ETA<input id="dEta" type="date" value="${toDateIn(e.eta)}"${dis}></label>
+ <label>Escalation status<select id="dEsc"${dis}>${ESC.map(s=>opt(s,s,s===e.esc)).join("")}</select></label>
+ <label>Resolution date<input id="dRes" type="date" value="${toDateIn(e.res)}"${dis}></label>
+ <label class="wide">Root cause<textarea id="dRoot" rows="2"${dis}>${esc(e.root)}</textarea></label>
+ <label class="wide">Customer impact<textarea id="dCust" rows="2"${dis}>${esc(e.cust)}</textarea></label>
+ <label class="wide">Corrective action<textarea id="dCorr" rows="2"${dis}>${esc(e.corr)}</textarea></label>
+ <label class="wide">Recovery plan<textarea id="dRec" rows="2"${dis}>${esc(e.rec)}</textarea></label>
+ <label class="wide">Closure remarks<textarea id="dRem" rows="2"${dis}>${esc(e.rem)}</textarea></label></div>
+ <div class="xbar"><button id="dSave" class="c"${dis}>Save changes</button></div>
+ ${sh?ctxBox(e,sh):""}
+ <details class="xsub"><summary>Activity log (${e.log.length})</summary><ul class="xlog">${e.log.map(l=>`<li><span class="mut">${fDT(l.t)}</span> ${esc(l.m)}</li>`).join("")}</ul></details></div>`;
+ const read=()=>{const v=id=>$(id)?$(id).value:"";const fin=v("dFin")===""?-1:+v("dFin");return{sev:v("dSev"),stake:v("dStake"),owner:v("dOwner").trim(),plan:v("dPlan").trim(),actual:v("dAct").trim(),fin,eta:fromIn(v("dEta")),esc:v("dEsc"),res:fromIn(v("dRes")),root:v("dRoot").trim(),cust:v("dCust").trim(),corr:v("dCorr").trim(),rec:v("dRec").trim(),rem:v("dRem").trim()}};
+ const commit=(next)=>{if(e.stg>=7)return true;const d=read(),t=Object.assign({},e,d);const err=validateExc(Object.assign({},t,{applied:1}));if(err.length){$("dMsg").innerHTML=msg("err",err);return false}
+  if(e.src==="sim"&&e.liveRef&&!e.liveRef.done&&d.fin!==e.fin){const delta=d.fin-e.fin;e.liveRef.cost+=delta;st.spend+=delta}
+  Object.assign(e,d);return true};
+ $("dClose").onclick=()=>{selEx=null;renderTable();renderDetail()};
+ $("dSave").onclick=()=>{if(commit()){e.log.push({t:Date.now(),m:"Record updated"});save();renderAll(true);$("dMsg").innerHTML=msg("ok",["Saved."])}};
+ $("dAdv").onclick=()=>{if(!commit())return;const err=canAdvance(e);if(err.length){$("dMsg").innerHTML=msg("err",err);return}
+  e.stg++;e.log.push({t:Date.now(),m:WF[e.stg]+(e.stg===5?(e.esc===ESC[0]?": not required":": "+e.esc):"")+" completed"});save();renderAll(true);$("dMsg").innerHTML=msg("ok",[WF[e.stg]+" completed."])};
+ $("dBack").onclick=()=>{if(e.stg<=0)return;if(e.stg<7&&!commit())return;e.stg--;e.log.push({t:Date.now(),m:e.stg===6?"Reopened":"Stepped back to "+WF[e.stg]});save();renderAll(true)};
+ if(sh){$("dActv").onchange=()=>{e.actv=$("dActv").value;save();renderDetail()};$("dCause").onchange=()=>{e.cause=$("dCause").value;save();renderDetail()};$("dBear").onchange=()=>{e.bearerOv=$("dBear").value;e.log.push({t:Date.now(),m:"Cost allocation "+(e.bearerOv==="def"?"reset to rule":"customised")});save();renderDetail()}}
+ if(scroll)$("xmDet").scrollIntoView({behavior:"smooth",block:"nearest"})}
+/* the integration demo: Rotterdam -> Chennai, DAP, customs hold 5 days */
+function runDemo(){let sh=SHIPS.get("DEMO-RTM-MAA-001");if(!sh){seedDemo(false);sh=SHIPS.get("DEMO-RTM-MAA-001")}
+ Object.assign(sh,{term:"DAP",pt:"BP",fp:null,ior:null,ov:{},amt:{}});EXC=EXC.filter(e=>e.ship!==sh.ref);
+ const before=slaInfo(sh),plannedEta=shipEta(sh);
+ const e=newExc({src:"demo",ship:sh.ref,cat:"customs",det:sh.relT+22*DAY+3.5*3600e3,days:5,fin:530,sev:"High",stake:"Customs authority",owner:"Import desk (demo)",actv:"impclr",cause:"none",
+  root:"Destination customs selected the container for physical inspection (random selection).",plan:"Customs release "+fD(sh.relT+23*DAY),
+  cust:"Delivery to the buyer's warehouse slips 5 days; the buyer's production materials arrive late.",esc:ESC[3],stg:2,
+  corr:"Inspection booked at the first slot; broker attending with the full document set.",rec:"Release expected in 5 days; truck pre-booked for same-day delivery after release."});
+ e.log.push({t:e.det,m:"Classified; assigned to Import desk (demo)"});applyImpact(e,sh);
+ const after=slaInfo(sh),m=matrix(sh),r=m[AI.impclr],b=bearer(e,sh);
+ demoSteps=[["Customs exception registered",e.id+": customs hold or inspection on "+sh.ref+"."],
+  ["Shipment ETA revised","From "+fD(plannedEta)+" to "+fD(shipEta(sh))+" (+5 days)."],
+  ["Responsible party identified","Stakeholder: customs authority (random inspection). Owner: Import desk (demo)."],
+  ["Contractual responsibility displayed","Under DAP the buyer arranges and pays import clearance; cargo risk stays with the seller until delivery at the named place."],
+  ["Additional costs recorded",usd(e.fin)+" (inspection $180, port storage $200, container demurrage $150). Borne by: "+partyName(sh,b.p)+"."],
+  ["Customer impact highlighted",e.cust],
+  ["SLA performance updated","Before: "+before.label+". After: "+after.label+"."]];
+ selEx=e.id;F.st="open";if($("xfSt"))$("xfSt").value="open";icRef=sh.ref;icDraft=null;
+ $("xmEx").open=true;$("xmIc").open=true;save();renderAll(true);renderDetail(true)}
+function renderDemo(){const b=$("xmDemoBox");if(!b)return;b.innerHTML=demoSteps?`<div class="xpanel xdemo"><b>Demo walkthrough: Rotterdam, Netherlands → Chennai, Tamil Nadu, India · Sea FCL · DAP · customs hold 5 days</b><ol>${demoSteps.map(s=>`<li><b>✓ ${esc(s[0])}.</b> ${esc(s[1])}</li>`).join("")}</ol><div class="mut">Change the cause in the commercial context below (for example to "Seller at fault") to see the cost allocation move. The Incoterms module shows the same shipment.</div></div>`:""}
+
+/* ---------------- Incoterms & Responsibility UI ---------------- */
+let icRef="DEMO-RTM-MAA-001",icDraft=null;const SCR="__scratch";
+const scratch={ref:SCR,src:"scratch",mode:"Sea FCL",origin:"",oc:"",dest:"",dc:"",term:"FCA",pt:"OT",place:"",seller:"",buyer:"",fp:null,ior:null,value:50000,sla:30,amt:{},ov:{}};
+function cur(){const sh=icRef===SCR?scratch:SHIPS.get(icRef);if(!sh){icRef="DEMO-RTM-MAA-001";return SHIPS.get(icRef)||scratch}return sh}
+function draft(){if(!icDraft||icDraft.ref!==icRef){const s=cur();icDraft=JSON.parse(JSON.stringify(Object.assign({},s,{live:null})));icDraft.amt=icDraft.amt||{};icDraft.ov=icDraft.ov||{}}return icDraft}
+function buildIc(){const b=$("xmIcB");if(b.dataset.built)return;b.dataset.built=1;
+ b.innerHTML=`<div class="xnote">Indicative guidance based on ICC Incoterms® 2020. Always follow the signed sales contract. Amounts are illustrative. Incoterms is a trademark of the International Chamber of Commerce.</div>
+ <div class="xbar" style="margin-top:10px"><label style="flex:1;min-width:240px">Shipment<select id="icShip"></select></label></div>
+ <div id="icForm"></div><div id="icMsg"></div><div id="icOut"></div>
+ <details class="xsub" id="icRefBox"><summary>Incoterms 2020 quick reference (all 11 rules)</summary><div id="icRef"></div></details>`;
+ $("icShip").onchange=()=>{icRef=$("icShip").value;icDraft=null;renderIc()}}
+function renderIc(){if(!$("xmIcB").dataset.built)return;const c=draft(),T=TERMS[c.term];c.fp=null;c.ior=null;
+ $("icShip").innerHTML=opt(SCR,"Scratchpad: explore without a shipment",icRef===SCR)+shipOpts(icRef);
+ const ptOpts=T.pt.map(p=>opt(p,PT[p],p===c.pt)).join("");
+ $("icForm").innerHTML=`<div class="xf"><label>Incoterm<select id="iTerm"><optgroup label="Any mode of transport">${["EXW","FCA","CPT","CIP","DAP","DPU","DDP"].map(t=>opt(t,t+": "+TERMS[t].n,t===c.term)).join("")}</optgroup><optgroup label="Sea and inland waterway only">${["FAS","FOB","CFR","CIF"].map(t=>opt(t,t+": "+TERMS[t].n,t===c.term)).join("")}</optgroup></select></label>
+ <label>Named place is at<select id="iPt">${ptOpts}</select></label>
+ <label class="wide">Named place or port<input id="iPlace" type="text" value="${esc(c.place)}" placeholder="${esc(T.np)}"></label>
+ <label>Origin country<input id="iOc" type="text" value="${esc(c.oc)}"></label><label>Destination country<input id="iDc" type="text" value="${esc(c.dc)}"></label>
+ <label>Shipment mode<select id="iMode">${MODES.map(m=>opt(m,m,m===c.mode)).join("")}</select></label>
+ <label>Seller<input id="iSeller" type="text" value="${esc(c.seller)}"></label><label>Buyer<input id="iBuyer" type="text" value="${esc(c.buyer)}"></label>
+ <label>Freight payer<input id="iFp" type="text" value="${esc(PARTY[payer(c.term,c.pt,"main")])} (per ${esc(c.term)})" readonly disabled title="Set by the Incoterm"></label>
+ <label>Importer of Record<input id="iIor" type="text" value="${esc(PARTY[payer(c.term,c.pt,"duty")])} (per ${esc(c.term)})" readonly disabled title="Set by the Incoterm"></label>
+ <label>Cargo value (USD)<input id="iVal" type="number" min="0" step="1000" value="${+c.value||0}"></label></div>
+ <div class="xbar">${icRef===SCR?"":`<button id="iSave">Save to ${esc(icRef)}</button><button id="iUndo" class="pr">Discard changes</button>`}<span class="mut" id="iDirty"></span></div>`;
+ const bind=(id,k,num)=>{$(id).oninput=$(id).onchange=()=>{let v=$(id).value;if(num)v=v===""?NaN:+v;else if(k==="fp"||k==="ior")v=v||null;c[k]=v;if(k==="term"&&!TERMS[c.term].pt.includes(c.pt))c.pt=TERMS[c.term].pt[0];
+  if(k==="term"||k==="pt"||k==="mode"||k==="fp"||k==="ior")renderIc();else renderIcOut()}};
+ [["iTerm","term"],["iPt","pt"],["iPlace","place"],["iOc","oc"],["iDc","dc"],["iMode","mode"],["iSeller","seller"],["iBuyer","buyer"],["iVal","value",1]].forEach(a=>bind(...a));
+ if($("iSave"))$("iSave").onclick=()=>{const v=validate(c);if(v.E.length){$("icMsg").innerHTML=msg("err",["Not saved. Fix these first:",...v.E]);return}
+  const sh=SHIPS.get(icRef);Object.assign(sh,{term:c.term,pt:c.pt,place:c.place.trim(),oc:c.oc.trim(),dc:c.dc.trim(),mode:c.mode,seller:c.seller.trim(),buyer:c.buyer.trim(),fp:null,ior:null,value:+c.value,amt:Object.assign({},c.amt),ov:Object.assign({},c.ov)});
+  icDraft=null;save();renderAll(true);$("icMsg").innerHTML=msg("ok",["Saved to "+icRef+". The exception module now uses these terms."])};
+ if($("iUndo"))$("iUndo").onclick=()=>{icDraft=null;renderIc()};
+ renderIcOut();$("icRef").innerHTML=`<div class="wrap"><table class="xt"><tr><th>Rule</th><th>Mode</th><th>Delivery (seller's obligation ends)</th><th>Risk passes</th><th>Main freight paid by</th><th>Export clearance</th><th>Import clearance</th><th>Duties and VAT</th><th>Insurance</th><th>Unloading at destination</th></tr>${reference().map(r=>`<tr><td><b>${r.t}</b> ${esc(r.n)}</td><td>${r.mode}</td><td>${esc(r.deliv)}</td><td>${r.risk}</td><td>${r.main}</td><td>${r.exp}</td><td>${r.imp}</td><td>${r.duty}</td><td>${r.ins}</td><td>${r.unload}</td></tr>`).join("")}</table></div>`}
+function renderIcOut(){const c=draft(),v=validate(c),T=TERMS[c.term];
+ const sh=icRef===SCR?null:SHIPS.get(icRef),changed=sh&&JSON.stringify(["term","pt","place","oc","dc","mode","seller","buyer","fp","ior","value","amt","ov"].map(k=>c[k]))!==JSON.stringify(["term","pt","place","oc","dc","mode","seller","buyer","fp","ior","value","amt","ov"].map(k=>sh[k]));
+ if($("iDirty"))$("iDirty").textContent=changed?"Unsaved changes":"";
+ $("icMsg").innerHTML=msg("err",v.E)+msg("warn",v.W);
+ if(v.E.length){$("icOut").innerHTML=`<p class="mut">Fix the errors above to see the responsibility matrix for this combination.</p>`+guide(c);return}
+ const m=matrix(c),s=summary(c),ca=costAlloc(c),pn=p=>esc(partyName(c,p));
+ const cell=(r,p)=>{const a=[];if(r.arr===p||r.arr==="SB")a.push(chip("A","Responsible for arranging"));if(r.pay===p||r.pay==="SB")a.push(chip("P","Responsible for paying"+(r.pay==="SB"?" (split)":"")));if(r.risk===p)a.push(chip("R",r.a.k==="ins"?"Party at risk in main carriage (benefits from insurance)":"Bears cargo risk during this activity"));if(r.legal===p)a.push(chip("L","Contractually / legally obliged"));return a.join("")||"<span class='mut'>-</span>"};
+ const prov=(r,k)=>{const x=r.ex.find(e=>e.k===k);return x?chip("E","Executes on behalf of the "+x.for)+`<span class="mut sm"> for ${x.for}</span>`:"<span class='mut'>-</span>"};
+ $("icOut").innerHTML=`<div class="xrisk">
+ <div><span class="mut">Seller's delivery obligation fulfilled</span><b>${esc(s.deliv)}</b></div>
+ <div><span class="mut">Risk transfers seller → buyer</span><b>${esc(s.risk)}</b></div>
+ <div><span class="mut">Arranges main carriage</span><b>${esc(s.mainArr)}</b></div><div><span class="mut">Pays freight</span><b>${esc(s.freight)}</b></div>
+ <div><span class="mut">Export clearance</span><b>${esc(s.exp)}</b></div><div><span class="mut">Import clearance</span><b>${esc(s.imp)}</b></div>
+ <div><span class="mut">Import duties and taxes</span><b>${esc(s.duty)}</b></div><div><span class="mut">Insurance contractually required?</span><b>${esc(s.ins)}</b></div></div>
+ <p class="mut" style="margin:8px 0 4px"><b>Contractual responsibility</b> (seller and buyer columns) comes from the sales contract and the Incoterm. <b>Execution</b> (service-provider columns) is who physically performs the work under their own service contracts, on behalf of the party that appointed them. Paying for an activity is not the same as bearing the cargo risk.</p>
+ <div class="lgx"><span>${chip("A","")} Arranges</span><span>${chip("P","")} Pays</span><span>${chip("R","")} Bears cargo risk</span><span>${chip("L","")} Contractually / legally obliged</span><span>${chip("E","")} Executes (service provider)</span></div>
+ <div class="wrap"><table class="xt xmx"><tr><th>Activity</th><th>Seller</th><th>Buyer</th>${Object.values(PROV).map(p=>`<th>${p}</th>`).join("")}<th>Note</th></tr>
+ ${m.map(r=>`<tr${r.custom?' class="cu"':""}><td><b>${r.i+1}. ${esc(r.a.n)}</b></td><td>${cell(r,"S")}</td><td>${cell(r,"B")}</td>${Object.keys(PROV).map(k=>`<td>${prov(r,k)}</td>`).join("")}<td class="mut sm">${esc(r.note)}${r.custom?" Customised freight payer.":""}</td></tr>`).join("")}</table></div>
+ <h3 class="xh3">Commercial cost allocation (indicative, USD) ${ca.custom?'<span class="xb m">Allocation customised</span>':""}</h3>
+ <div class="wrap"><table class="xt xcost"><tr><th>Cost line</th><th>Amount</th><th>Incoterm default</th><th>Contract override</th><th>Seller pays</th><th>Buyer pays</th></tr>
+ ${ca.rows.map(r=>`<tr${r.ov!=="def"?' class="cu"':""}><td>${esc(r.L.n)}${r.optional?' <span class="mut sm">(optional, not required)</span>':""}${r.L.k==="duty"?' <span class="mut sm">(indicative: customs duty + IGST)</span>':""}</td><td><input class="am" type="number" min="0" step="10" data-k="${r.L.k}" value="${Math.round(r.a)}"></td><td>${r.optional?"Not required (suggested: "+PARTY[r.def]+", at risk in transit)":r.def==="MIX"?"Split by component":r.def==="SB"?"Split":PARTY[r.def]}</td>
+ <td><select class="xov" data-k="${r.L.k}">${opt("def","Incoterm default",r.ov==="def")}${opt("S","Seller",r.ov==="S")}${opt("B","Buyer",r.ov==="B")}${opt("SB","Split 50 / 50",r.ov==="SB")}</select></td><td>${usd(r.s)}</td><td>${usd(r.b)}</td></tr>`).join("")}
+ <tr><td><b>Total</b></td><td><b>${usd(ca.S+ca.B)}</b></td><td></td><td>${ca.custom?'<button class="pr" id="ovReset">Reset overrides</button>':""}</td><td><b>${usd(ca.S)}</b></td><td><b>${usd(ca.B)}</b></td></tr></table></div><div id="amMsg"></div>
+ ${sh&&EXC.some(e=>e.ship===sh.ref)?`<p class="mut">Exception costs on this shipment so far: <b>${usd(EXC.filter(e=>e.ship===sh.ref).reduce((a,e)=>a+(+e.fin||0),0))}</b>. Their allocation follows each exception's cause (see Exception Management).</p>`:""}
+ ${guide(c)}`;
+ $("icOut").querySelectorAll("input.am").forEach(i=>i.onchange=()=>{const n=i.value===""?NaN:+i.value;if(!(n>=0&&n<=1e8)){$("amMsg").innerHTML=msg("err",["Amounts must be numbers from 0 to 100,000,000."]);i.value=Math.round(costAlloc(c).rows.find(r=>r.L.k===i.dataset.k).a);return}c.amt[i.dataset.k]=n;renderIcOut()});
+ $("icOut").querySelectorAll("select.xov").forEach(s=>s.onchange=()=>{if(s.value==="def")delete c.ov[s.dataset.k];else c.ov[s.dataset.k]=s.value;renderIcOut()});
+ if($("ovReset"))$("ovReset").onclick=()=>{c.ov={};renderIcOut()}}
+function guide(c){const T=TERMS[c.term];return`<div class="xguide"><b>${c.term}: ${esc(T.n)}</b> <span class="xb">${T.sea?"Sea and inland waterway only":"Any mode of transport"}</span><p>${esc(T.d)}</p><p><span class="mut">Named place:</span> ${esc(T.np)}</p>
+ <details class="xsub"><summary>Common mistakes to avoid</summary><ul><li>Using FOB, CFR or CIF for containers: the seller hands over at a terminal, so use FCA, CPT or CIP.</li><li>Treating DAP and DDP as the same: under DAP the buyer imports and pays duties and VAT; under DDP the seller does.</li><li>Assuming the party paying freight bears the risk: under C terms the seller pays freight but the buyer bears transit risk.</li><li>Using EXW for exports when the buyer cannot legally clear export in the seller's country.</li><li>Expecting insurance under terms other than CIF and CIP: it is not required.</li><li>Writing a vague named place such as "India": name the exact port, terminal or address.</li></ul></details></div>`}
+
+/* ---------------- render loop ---------------- */
+function renderAll(force){const exOpen=$("xmEx").open,icOpen=$("xmIc").open;renderK();
+ if(exOpen){buildEx();renderK();renderTable();renderDemo();if(force)renderDetail()}
+ if(icOpen){buildIc();if(force||!icDraft)renderIc()}dirty=0}
+function tick(){if(!$("xmEx"))return;const exOpen=$("xmEx").open;
+ if(!exOpen){if(dirty)renderK();return}const live=EXC.some(e=>e.src==="sim");
+ if(dirty||live){renderK();const a=document.activeElement,inTable=a&&a.closest&&a.closest("#xmT");if(!inTable)renderTable();
+  const e=EXC.find(x=>x.id===selEx);if(e&&e.liveRef&&!e.liveRef.done&&e.stg<4)e.eta=simDate(liveEta(e.liveRef));dirty=0}}
+function resetAll(){const A=document.querySelector("aside");
+ A.querySelectorAll("input").forEach(i=>{i.value=i.defaultValue;if(i.oninput)i.oninput()});A.querySelectorAll("select").forEach(s=>{const d=[...s.options].findIndex(o=>o.defaultSelected);s.selectedIndex=d<0?0:d});
+ const sp=$("sp");sp.value=sp.defaultValue;sp.oninput();
+ reset();idle=true;paused=true;disrupt=0;$("pz").textContent=TEXT.btnPause;$("pz").disabled=true;$("st1").disabled=true;$("sumc").style.display="none";
+ EXC=[];eSeq=0;seedDemo(false);demoSteps=null;selEx=null;logOpen=false;icRef="DEMO-RTM-MAA-001";icDraft=null;Object.assign(F,{st:"open",sev:"all",src:"all",q:""});
+ if($("xfSt")){$("xfSt").value="open";$("xfSev").value="all";$("xfSrc").value="all";$("xfQ").value=""}
+ $("xmEx").open=false;$("xmIc").open=false;if($("xmForm"))$("xmForm").innerHTML="";if($("xmD"))$("xmD").innerHTML="";
+ kp();draw();hint();renderAll(true);toast("Page reset to its starting state.")}
+function bindReset(){const b=$("xrReset");if(b)b.onclick=resetAll}
+function init(){install();try{["iffx.modules.v2","iffx.modules.v3"].forEach(k=>localStorage.removeItem(k))}catch(err){}seedDemo(false);bindReset();
+ $("xmEx").addEventListener("toggle",()=>{if($("xmEx").open)renderAll(true)});$("xmIc").addEventListener("toggle",()=>{if($("xmIc").open)renderAll(true)});
+ renderK();setInterval(tick,1000)}
+return{init,resetAll,TERMS,ACTS,AI,matrix,validate,costAlloc,summary,reference,payer,riskPoint,bearer,CATS,EXC:()=>EXC,SHIPS,applyImpact,newExc,validateExc,canAdvance,runDemo,slaInfo,shipEta,seedDemo,save,status,_state:()=>({selEx,icRef})};
+})();
+XM.init();
 </script><!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e49f13dbbed34edd861a58d664ea73f9"}'></script><!-- End Cloudflare Web Analytics -->
 </body></html>
