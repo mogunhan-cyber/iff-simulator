@@ -57,6 +57,12 @@ tr.cu td{background:rgba(230,0,126,.07)}
 .xreset{width:100%;margin-top:8px;background:#55665b}
 .xmx{border:1px solid var(--line);border-collapse:separate;border-spacing:0;border-radius:8px}.xmx th,.xmx td{border-right:1px solid var(--line);border-bottom:1px solid var(--line)}.xmx tr>*:last-child{border-right:0}.xmx tr:last-child>td{border-bottom:0}.xmx th{background:var(--bg);color:var(--ink);font-weight:700;white-space:normal;vertical-align:bottom}.xmx th:first-child{background:var(--bg)}.xmx tr:nth-child(odd)>td{background:rgba(128,128,128,.04)}.xmx tr:nth-child(odd)>td:first-child{background:var(--card)}
 .xmx td:nth-child(2),.xmx td:nth-child(3){min-width:108px}.xmx td:nth-child(n+4):not(:last-child){white-space:nowrap}
+/* ===== Theme: Night control tower (fixed dark) ===== */
+:root:root:root{color-scheme:dark;--bg:#0d1520;--card:#142030;--ink:#e6eef7;--mut:#93a4b8;--line:#22344a;--cv:#0f1a27;--g:#19a974;--b:#2b8cd6;--m:#ff5c8a}
+header{background:linear-gradient(120deg,#0d1520,#142a44 60%,#1f4e7a)}
+button.pr,.mod button.pr,.xreset{background:#2a3b52;color:#e6eef7}button.pr:hover,.xreset:hover{background:#34496a}
+.copy .li{color:#6cb4ff}.lg i[style*="7b2fbe"]{background:#a77ce0!important}.lg i[style*="00963f"]{background:#19a974!important}.lg i[style*="0077c8"]{background:#2b8cd6!important}
+#a7 circle{fill:#c3cfdb}input[type=range]{accent-color:#2b8cd6}
 </style></head><body>
 <script>
 /* =====================================================================
@@ -1071,7 +1077,11 @@ function resetAll(){const A=document.querySelector("aside");
  $("xmEx").open=false;$("xmIc").open=false;if($("xmForm"))$("xmForm").innerHTML="";if($("xmD"))$("xmD").innerHTML="";
  kp();draw();hint();renderAll(true);toast("Page reset to its starting state.")}
 function bindReset(){const b=$("xrReset");if(b)b.onclick=resetAll}
-function init(){install();try{["iffx.modules.v2","iffx.modules.v3"].forEach(k=>localStorage.removeItem(k))}catch(err){}seedDemo(false);bindReset();
+function themeCanvas(){const ctx=typeof x!=="undefined"?x:null;if(!ctx)return;const P=CanvasRenderingContext2D.prototype;
+ const MAP={"#0077c8":"#2b8cd6","#00963f":"#19a974","#e6007e":"#ff5c8a","#8a9a8e":"#93a4b8","#7b2fbe":"#a77ce0","#222":"#c3cfdb","#555":"#c3cfdb"};
+ for(const k of["fillStyle","strokeStyle"]){const d=Object.getOwnPropertyDescriptor(P,k);if(!d)continue;
+  Object.defineProperty(ctx,k,{configurable:true,get(){return d.get.call(this)},set(v){const t=typeof v==="string"?MAP[v.toLowerCase()]:null;d.set.call(this,t||v)}})}}
+function init(){themeCanvas();install();try{["iffx.modules.v2","iffx.modules.v3"].forEach(k=>localStorage.removeItem(k))}catch(err){}seedDemo(false);bindReset();
  $("xmEx").addEventListener("toggle",()=>{if($("xmEx").open)renderAll(true)});$("xmIc").addEventListener("toggle",()=>{if($("xmIc").open)renderAll(true)});
  renderK();setInterval(tick,1000)}
 return{init,resetAll,TERMS,ACTS,AI,matrix,validate,costAlloc,summary,reference,payer,riskPoint,bearer,CATS,EXC:()=>EXC,SHIPS,applyImpact,newExc,validateExc,canAdvance,runDemo,slaInfo,shipEta,seedDemo,save,status,_state:()=>({selEx,icRef})};
