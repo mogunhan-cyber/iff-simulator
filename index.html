@@ -63,6 +63,8 @@ header{background:linear-gradient(120deg,#0d1520,#142a44 60%,#1f4e7a)}
 button.pr,.mod button.pr,.xreset{background:#2a3b52;color:#e6eef7}button.pr:hover,.xreset:hover{background:#34496a}
 .copy .li{color:#6cb4ff}.lg i[style*="7b2fbe"]{background:#a77ce0!important}.lg i[style*="00963f"]{background:#19a974!important}.lg i[style*="0077c8"]{background:#2b8cd6!important}
 #a7 circle{fill:#c3cfdb}input[type=range]{accent-color:#2b8cd6}
+.wm-pn{font-size:.53em;font-weight:600;letter-spacing:1px;color:inherit;vertical-align:baseline}
+.ph span.wm-pn,span.wm-pn{display:inline;font-size:.53em;font-weight:600;letter-spacing:1px;color:inherit;vertical-align:baseline;opacity:1;margin:0}
 </style></head><body>
 <script>
 /* =====================================================================
@@ -1081,7 +1083,8 @@ function themeCanvas(){const ctx=typeof x!=="undefined"?x:null;if(!ctx)return;co
  const MAP={"#0077c8":"#2b8cd6","#00963f":"#19a974","#e6007e":"#ff5c8a","#8a9a8e":"#93a4b8","#7b2fbe":"#a77ce0","#222":"#c3cfdb","#555":"#c3cfdb"};
  for(const k of["fillStyle","strokeStyle"]){const d=Object.getOwnPropertyDescriptor(P,k);if(!d)continue;
   Object.defineProperty(ctx,k,{configurable:true,get(){return d.get.call(this)},set(v){const t=typeof v==="string"?MAP[v.toLowerCase()]:null;d.set.call(this,t||v)}})}}
-function init(){themeCanvas();install();try{["iffx.modules.v2","iffx.modules.v3"].forEach(k=>localStorage.removeItem(k))}catch(err){}seedDemo(false);bindReset();
+function nameCMILT(){document.querySelectorAll('[data-t="byline"],[data-t="popSub"],[data-t="copyright1"]').forEach(el=>{const t=el.textContent;if(t.includes("Mohan Ekanathan")&&!el.querySelector(".wm-pn"))el.innerHTML=esc(t).replace("Mohan Ekanathan",'Mohan Ekanathan <span class="wm-pn">CMILT</span>')})}
+function init(){nameCMILT();themeCanvas();install();try{["iffx.modules.v2","iffx.modules.v3"].forEach(k=>localStorage.removeItem(k))}catch(err){}seedDemo(false);bindReset();
  $("xmEx").addEventListener("toggle",()=>{if($("xmEx").open)renderAll(true)});$("xmIc").addEventListener("toggle",()=>{if($("xmIc").open)renderAll(true)});
  renderK();setInterval(tick,1000)}
 return{init,resetAll,TERMS,ACTS,AI,matrix,validate,costAlloc,summary,reference,payer,riskPoint,bearer,CATS,EXC:()=>EXC,SHIPS,applyImpact,newExc,validateExc,canAdvance,runDemo,slaInfo,shipEta,seedDemo,save,status,_state:()=>({selEx,icRef})};
